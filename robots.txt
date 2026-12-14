@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://weave-graph.netlify.app/sitemap.xml

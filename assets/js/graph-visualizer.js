@@ -12,6 +12,7 @@
 
   // Scene variables
   let scene, camera, renderer;
+  let webglAvailable = false;
   let nodesGroup, edgesGroup, particlesGroup, federatedClustersGroup;
   let activeStage = 1;
   let isRotating = true;
@@ -122,22 +123,95 @@
     }
   };
 
+  function render2DFallbackStage(stageNum) {
+    if (!container) return;
+    const width = 800;
+    const height = 420;
+    const info = stageDescriptions[stageNum] || stageDescriptions[1];
+    const targetIndices = new Set([1, 0, 5, 14, 16]);
+    const slmIndices = new Set([20, 21, 22, 23, 16, 1]);
+    const fedIndices = new Set([24, 25, 26, 0, 16]);
+
+    const coords = symbolsData.map((d, idx) => {
+      if (stageNum === 2) {
+        const col = idx % 7;
+        const row = Math.floor(idx / 7);
+        return { x: 110 + col * 95, y: 80 + row * 82 };
+      }
+      if (stageNum === 6) {
+        const cx = d.repo === 'api' ? 590 : d.repo === 'auth' ? 210 : d.repo === 'cli' ? 400 : 400;
+        const cy = d.repo === 'cli' ? 105 : 225;
+        const ang = ((idx % 7) / 7) * Math.PI * 2;
+        return { x: cx + Math.cos(ang) * 72, y: cy + Math.sin(ang) * 58 };
+      }
+      const angle = (idx / symbolsData.length) * Math.PI * 2;
+      const rx = 250 + Math.sin(idx * 2) * 38;
+      const ry = 135 + Math.cos(idx * 3) * 24;
+      return { x: width / 2 + Math.cos(angle) * rx, y: height / 2 + Math.sin(angle) * ry };
+    });
+
+    const linesSvg = [];
+    for (let i = 0; i < symbolsData.length; i++) {
+      const next = (i + 3) % symbolsData.length;
+      const p1 = coords[i];
+      const p2 = coords[next];
+      const highlight =
+        (stageNum === 4 && targetIndices.has(i) && targetIndices.has(next)) ||
+        (stageNum === 5 && slmIndices.has(i) && slmIndices.has(next)) ||
+        (stageNum === 6 && (fedIndices.has(i) || fedIndices.has(next))) ||
+        stageNum === 3;
+      const stroke = highlight ? '#2dd4bf' : 'rgba(148,163,184,0.22)';
+      const sw = highlight ? 1.8 : 1;
+      linesSvg.push(`<line x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${p2.x.toFixed(1)}" y2="${p2.y.toFixed(1)}" stroke="${stroke}" stroke-width="${sw}" />`);
+    }
+
+    const nodesSvg = symbolsData.map((d, idx) => {
+      const p = coords[idx];
+      const dim =
+        (stageNum === 4 && !targetIndices.has(idx)) ||
+        (stageNum === 5 && !slmIndices.has(idx));
+      const fill = d.repo === 'cli' ? '#f59e0b' : d.repo === 'api' || d.repo === 'auth' ? '#ec4899' : idx % 3 === 0 ? '#e86f3a' : '#2dd4bf';
+      const r = dim ? 4.5 : 7.5;
+      const op = dim ? 0.25 : 0.95;
+      return `<g opacity="${op}"><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r}" fill="${fill}" stroke="#080b10" stroke-width="1.5" /><title>${d.name} (${d.crate})</title></g>`;
+    });
+
+    container.innerHTML = `
+      <div style="width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:1rem;background:radial-gradient(circle at 50% 40%, rgba(232,111,58,0.08), #070b14 75%);">
+        <div style="font-family:var(--font-mono);font-size:0.78rem;color:#2dd4bf;margin-bottom:0.5rem;">Interactive 2D SVG Graph View (WebGL unavailable in headless context) &bull; ${info.badge}</div>
+        <svg viewBox="0 0 ${width} ${height}" style="width:100%;max-height:430px;height:auto;" role="img" aria-label="${info.title}">
+          ${linesSvg.join('')}
+          ${nodesSvg.join('')}
+        </svg>
+      </div>
+    `;
+  }
+
   function init() {
     const width = container.clientWidth || 800;
     const height = container.clientHeight || 540;
+
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setSize(width, height);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setClearColor(0x070b14, 1);
+      container.innerHTML = '';
+      container.appendChild(renderer.domElement);
+      webglAvailable = true;
+    } catch (_err) {
+      renderer = null;
+      webglAvailable = false;
+      setupEventListeners();
+      setStage(1);
+      return;
+    }
 
     scene = new THREE.Scene();
     scene.fog = new THREE.FogExp2(0x070b14, 0.002);
 
     camera = new THREE.PerspectiveCamera(45, width / height, 1, 2200);
     camera.position.set(0, 35, 300);
-
-    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setSize(width, height);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.setClearColor(0x070b14, 1);
-    container.innerHTML = '';
-    container.appendChild(renderer.domElement);
 
     // Lights
     scene.add(new THREE.AmbientLight(0xffffff, 0.7));
@@ -274,7 +348,11 @@
     if (titleElem) titleElem.textContent = info.title;
     if (descElem) descElem.textContent = info.description;
 
-    applyStageTransforms(stageNum);
+    if (webglAvailable) {
+      applyStageTransforms(stageNum);
+    } else {
+      render2DFallbackStage(stageNum);
+    }
   }
 
   function applyStageTransforms(stage) {
@@ -425,9 +503,12 @@
       resetBtn.addEventListener('click', () => {
         targetRotationX = 0.2;
         targetRotationY = 0;
-        camera.position.set(0, 35, 300);
+        if (camera) camera.position.set(0, 35, 300);
+        if (!webglAvailable) render2DFallbackStage(activeStage);
       });
     }
+
+    if (!webglAvailable) return;
 
     // Drag Orbit
     container.addEventListener('mousedown', (e) => {
@@ -479,7 +560,7 @@
   }
 
   function onWindowResize() {
-    if (!container) return;
+    if (!container || !webglAvailable || !renderer || !camera) return;
     const width = container.clientWidth;
     const height = container.clientHeight;
     camera.aspect = width / height;

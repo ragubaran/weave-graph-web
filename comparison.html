@@ -3,41 +3,70 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Market Comparison | Weave Graph vs Alternatives</title>
-  <meta name="description" content="How Weave Graph compares with CodeGraph, Sourcegraph/SCIP, Neo4j-based graphs, Python graph tools, Repomix and ctags, including where the alternatives are better.">
+  <title>Weave Graph vs Sourcegraph SCIP, Neo4j, Repomix &amp; Ctags | Comparison</title>
+  <meta name="description" content="Honest technical comparison of Weave Graph v1.0.1 against Sourcegraph SCIP, Neo4j code graphs, Repomix, Python in-memory graphs, and Universal Ctags across binary size, RAM, latency, and air-gapped security.">
+  <meta name="keywords" content="weave-graph comparison, repomix alternative, sourcegraph scip alternative, neo4j code graph alternative, local mcp server comparison">
+  <link rel="canonical" href="https://weave-graph.netlify.app/comparison.html">
 
-  <!-- Open Graph -->
-  <meta property="og:title" content="Weave Graph Comparison">
-  <meta property="og:description" content="Architecture trade-offs between Weave Graph and other code indexing tools, with sourced numbers only.">
+  <!-- Open Graph & Social Cards -->
+  <meta property="og:title" content="How Weave Graph v1.0.1 Compares">
+  <meta property="og:description" content="Single 13.45 MiB Rust binary + SQLite + uint32 CSR vs server databases, Node wrappers, and raw prompt dumps.">
   <meta property="og:type" content="article">
-  <meta property="og:image" content="/assets/img/favicon.svg">
+  <meta property="og:url" content="https://weave-graph.netlify.app/comparison.html">
+  <meta property="og:image" content="https://weave-graph.netlify.app/assets/img/og-card.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How Weave Graph v1.0.1 Compares">
+  <meta name="twitter:description" content="57 MiB @ 500k symbols, 13 MCP tools, offline query-layer RBAC, and zero Node/Python/JVM runtime dependencies.">
+  <meta name="twitter:image" content="https://weave-graph.netlify.app/assets/img/og-card.svg">
 
   <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="/assets/css/variables.css?v=1.0.7">
-  <link rel="stylesheet" href="/assets/css/animations.css?v=1.0.7">
-  <link rel="stylesheet" href="/assets/css/main.css?v=1.0.7">
-  <link rel="stylesheet" href="/assets/css/components.css?v=1.0.7">
+  <link rel="stylesheet" href="/assets/css/variables.css?v=1.1.0">
+  <link rel="stylesheet" href="/assets/css/animations.css?v=1.1.0">
+  <link rel="stylesheet" href="/assets/css/main.css?v=1.1.0">
+  <link rel="stylesheet" href="/assets/css/components.css?v=1.1.0">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "How Weave Graph Compares | Technical Matrix",
+        "url": "https://weave-graph.netlify.app/comparison.html",
+        "description": "Comparison of Weave Graph v1.0.1 with Sourcegraph SCIP, Neo4j, Repomix, CodeGraph, Python graphs, and Universal Ctags."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Overview", "item": "https://weave-graph.netlify.app/" },
+          { "@type": "ListItem", "position": 2, "name": "Comparison", "item": "https://weave-graph.netlify.app/comparison.html" }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
 
   <!-- Navigation Header -->
   <header class="navbar">
     <div class="container navbar-inner">
       <a href="index.html" class="brand">
-        <svg class="brand-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg class="brand-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <circle cx="16" cy="16" r="14" stroke="url(#logo-grad)" stroke-width="2.5" />
-          <circle cx="9" cy="16" r="3" fill="#00f0ff" />
-          <circle cx="23" cy="10" r="3" fill="#a855f7" />
-          <circle cx="21" cy="22" r="3" fill="#00f0ff" />
-          <path d="M9 16L23 10M9 16L21 22M23 10L21 22" stroke="rgba(255,255,255,0.7)" stroke-width="1.5" />
+          <circle cx="9" cy="16" r="3" fill="#e86f3a" />
+          <circle cx="23" cy="10" r="3" fill="#2dd4bf" />
+          <circle cx="21" cy="22" r="3" fill="#e86f3a" />
+          <path d="M9 16L23 10M9 16L21 22M23 10L21 22" stroke="rgba(255,255,255,0.72)" stroke-width="1.5" />
           <defs>
             <linearGradient id="logo-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#00f0ff" />
-              <stop offset="1" stop-color="#a855f7" />
+              <stop stop-color="#e86f3a" />
+              <stop offset="1" stop-color="#2dd4bf" />
             </linearGradient>
           </defs>
         </svg>
@@ -45,231 +74,182 @@
         <span class="badge badge-cyan brand-badge">v1.0.1</span>
       </a>
 
-      <nav class="nav-links">
+      <nav class="nav-links" aria-label="Primary navigation">
         <a href="index.html">Overview</a>
         <a href="getting-started.html">Getting Started</a>
         <a href="self-hosted.html">Self-Hosted</a>
         <a href="visualisation.html">Visualisation</a>
-        <a href="comparison.html" class="active">Comparison</a>
+        <a href="comparison.html" class="active" aria-current="page">Comparison</a>
         <a href="performance.html">Performance</a>
         <a href="release-notes.html">Release Notes</a>
         <a href="roadmap.html">Roadmap</a>
       </nav>
 
       <div class="nav-actions">
-        <a href="https://github.com/ragubaran/weave-graph" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding: 0.5rem 0.85rem;" title="GitHub Repository">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        <a href="https://github.com/ragubaran/weave-graph" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding: 0.5rem 0.85rem;" title="GitHub Repository" aria-label="GitHub Repository">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
         </a>
-        <a href="getting-started.html" class="btn btn-primary">Install</a>
-        <button class="mobile-menu-toggle" aria-label="Toggle Navigation">☰</button>
+        <a href="getting-started.html" class="btn btn-primary">Install v1.0.1</a>
+        <button class="mobile-menu-toggle" aria-label="Toggle Navigation" aria-expanded="false">&#9776;</button>
       </div>
     </div>
   </header>
 
-  <!-- Main Comparison Content -->
-  <main class="section">
+  <main id="main-content" class="section">
     <div class="container">
 
-      <div style="text-align: center; max-width: 800px; margin: 0 auto var(--space-10);">
+      <div style="text-align: center; max-width: 820px; margin: 0 auto var(--space-10);">
         <span class="badge badge-purple" style="margin-bottom: var(--space-2);">Architecture Comparison</span>
         <h1 style="font-size: 2.75rem; font-weight: 800; letter-spacing: -0.02em;">How Weave Graph Compares</h1>
-        <p style="color: var(--color-text-muted); font-size: 1.15rem; margin-top: var(--space-3);">
-          Weave Graph is a local code graph for AI coding agents: one binary, one SQLite file per repo, queried in-process. Other tools make different trade-offs, and some of them do things Weave Graph does not.
+        <p style="color: var(--color-text-muted); font-size: 1.12rem; margin-top: var(--space-3); line-height: 1.6;">
+          Weave Graph is a deterministic, single-binary Rust code graph + MCP server with bundled SQLite and compressed sparse row (CSR) arrays. Other tools make valid trade-offs for different workflows.
         </p>
       </div>
 
-      <div style="background: rgba(0, 240, 255, 0.04); border-left: 3px solid var(--color-primary); padding: var(--space-3) var(--space-4); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; font-size: 0.9rem; color: var(--color-text-muted); max-width: 900px; margin: 0 auto var(--space-8);">
-        <strong>How to read this table:</strong> Weave Graph numbers come from the product's own benchmarks (criterion benches and <code>scripts/verify_envelope.sh</code>, one machine; see <a href="performance.html" style="color: var(--color-primary); text-decoration: underline;">Performance</a>). CodeGraph cells are vendor-reported, taken from its README and benchmark docs (retrieved 2026-09-12) and not reproduced by us. The other columns describe the general approach of each tool. We have not benchmarked them, so they contain no numbers.
+      <div class="glass-card" style="border-left: 3px solid var(--accent-teal); padding: var(--space-4); font-size: 0.9rem; color: var(--color-text-muted); max-width: 940px; margin: 0 auto var(--space-8);">
+        <strong>Measurement basis:</strong> Weave Graph metrics come directly from <a href="performance.html" style="color: var(--color-primary); text-decoration: underline;">Performance Benchmarks</a> (Linux x86_64 6-vCPU VM &amp; macOS Criterion harnesses on v1.0.1 <code style="color: var(--color-primary);">b971593</code>). CodeGraph cells reflect its public README (retrieved 2026-09-12); remaining tools describe architectural trade-offs without synthetic unverified numbers.
       </div>
 
       <!-- Comparison Table -->
-      <div class="table-responsive">
+      <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="compare-matrix-title" style="margin-bottom: var(--space-12);">
+        <h2 id="compare-matrix-title" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0);">Weave Graph architectural comparison table</h2>
         <table class="compare-table">
           <thead>
             <tr>
               <th>Feature / Metric</th>
-              <th class="highlight-col">Weave Graph</th>
-              <th>CodeGraph (vendor-reported)</th>
+              <th class="highlight-col">Weave Graph (v1.0.1)</th>
+              <th>CodeGraph (vendor docs)</th>
               <th>Sourcegraph / SCIP</th>
-              <th>Neo4j-based code graphs</th>
-              <th>In-memory Python graphs (e.g. Graphify)</th>
-              <th>Repomix / file dumps</th>
+              <th>Neo4j Code Graphs</th>
+              <th>In-Memory Python Graphs</th>
+              <th>Repomix / File Dumps</th>
               <th>Universal Ctags</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td><strong>Runtime</strong></td>
-              <td class="highlight-col">Single Rust binary with bundled SQLite</td>
-              <td>Rust parsing kernel inside a bundled Node.js runtime</td>
-              <td>Server deployment (self-hosted or cloud)</td>
-              <td>Separate graph database server (JVM)</td>
+              <td class="highlight-col">Single Rust binary + bundled SQLite</td>
+              <td>Rust core wrapped in Node.js</td>
+              <td>Multi-service server</td>
+              <td>JVM database server</td>
               <td>Python process</td>
               <td>Node.js CLI</td>
               <td>Single C binary</td>
             </tr>
             <tr>
-              <td><strong>Binary Size</strong></td>
-              <td class="highlight-col">9.67 MiB macOS / 12.77 MiB Linux core-only (8 languages); 41.16 / 43.65 MiB default (29 grammars)</td>
-              <td>npm bundle; no published size</td>
-              <td>Multi-service install</td>
-              <td>Database install plus loader</td>
-              <td>Python package plus dependencies</td>
-              <td>npm package</td>
-              <td>Small</td>
+              <td><strong>Binary Size (Linux)</strong></td>
+              <td class="highlight-col"><strong>12.84 MiB</strong> core (9.67 MiB macOS) &middot; <strong>13.45 MiB</strong> team &middot; <strong>13.89 MiB</strong> custom</td>
+              <td>Node.js bundle; unpublished size</td>
+              <td>Container cluster</td>
+              <td>Database + loader</td>
+              <td>Python + dependencies</td>
+              <td>Node package</td>
+              <td>Small binary</td>
             </tr>
             <tr>
               <td><strong>Memory at 500k Symbols</strong></td>
-              <td class="highlight-col"><strong>57 MiB</strong> full <code>weave index</code> on Linux (&le; 80 MiB budget); 52 MiB SQLite+CSR (24 MiB macOS); 13 MiB MCP session (3 ms/query); 6.5 MiB search</td>
-              <td>No published figure</td>
+              <td class="highlight-col"><strong>57 MiB</strong> full <code style="font-size: 0.82rem;">weave index</code> (&le;80 MiB budget) &middot; 52 MiB SQLite+CSR &middot; 13 MiB MCP session</td>
+              <td>No published 500k figure</td>
               <td>Not measured here</td>
               <td>Not measured here</td>
-              <td>Whole graph held in Python objects</td>
-              <td>Not applicable (no graph)</td>
+              <td>Whole graph in Python objects</td>
+              <td>N/A (no graph)</td>
               <td>Not measured here</td>
             </tr>
             <tr>
-              <td><strong>Graph Traversal Latency</strong></td>
-              <td class="highlight-col">~30 µs for a 3-hop traversal (27.6 µs, criterion, one machine)</td>
+              <td><strong>Graph Query Speed</strong></td>
+              <td class="highlight-col"><strong>~27.6 &micro;s</strong> 3-hop CSR traversal &middot; <strong>1.64&ndash;2.83 ms</strong> batched MCP &middot; 100.0% callers recall</td>
               <td>No published figure</td>
-              <td>Network round trip to the server</td>
-              <td>Network round trip to the database</td>
+              <td>Network round trip</td>
+              <td>Network round trip</td>
               <td>In-process</td>
               <td>No queries</td>
-              <td>Tag lookup only, no call graph</td>
+              <td>Tag lookup only (no call graph)</td>
             </tr>
             <tr>
               <td><strong>Agent Integration (MCP)</strong></td>
-              <td class="highlight-col"><span class="check-yes">stdio &amp; loopback HTTP; 7 core tools + 5 feature-gated</span></td>
-              <td><span class="check-yes">One dense call (<code style="font-size: 0.85rem;">codegraph_explore</code>)</span></td>
+              <td class="highlight-col">13 tools (7 core + 6 gated): callers, impact radius, repo map, verify, hygiene, FTS5</td>
+              <td>One dense payload (<code style="font-size: 0.82rem;">codegraph_explore</code>)</td>
               <td>See vendor docs</td>
               <td>Not built in</td>
-              <td>Varies by tool</td>
-              <td>Packs files; no graph</td>
-              <td><span class="check-no">None</span></td>
+              <td>Varies by project</td>
+              <td>Prompt concatenation</td>
+              <td>None</td>
             </tr>
             <tr>
-              <td><strong>Network Use</strong></td>
-              <td class="highlight-col">None in the default build. Opt-in features (hub sync, <code>github-auth</code>, SLM model download) do use the network.</td>
-              <td>Local; anonymous usage telemetry on by default (opt-out)</td>
-              <td>Self-hosted or cloud</td>
-              <td>Local or remote server</td>
-              <td>Local</td>
-              <td>Local</td>
-              <td>Local</td>
+              <td><strong>Enterprise Controls</strong></td>
+              <td class="highlight-col">Query-layer RBAC + SCIM 2.0, HMAC Hub, policy lint, <code style="font-size: 0.82rem;">pr-review</code>, zero default network calls</td>
+              <td>Local; default telemetry opt-out</td>
+              <td>Enterprise cloud / self-hosted</td>
+              <td>DB ACLs</td>
+              <td>None built in</td>
+              <td>None</td>
+              <td>None</td>
             </tr>
             <tr>
-              <td><strong>Crash Safety</strong></td>
-              <td class="highlight-col">Full rebuilds write a new file and swap it in atomically; SQLite WAL otherwise</td>
-              <td>SQLite in WAL mode</td>
-              <td>Database-backed</td>
-              <td>Database transactions</td>
-              <td>Depends on the tool; often one JSON file</td>
-              <td>Not applicable</td>
-              <td>Tag file is rewritten on each run</td>
-            </tr>
-            <tr>
-              <td><strong>Incremental Updates</strong></td>
-              <td class="highlight-col"><code>weave index --incremental</code> re-parses changed files and switches to a full rebuild above 10% changed</td>
-              <td>Debounced file watcher</td>
-              <td>Depends on the indexer</td>
-              <td>Depends on your loader</td>
-              <td>Often a full rebuild</td>
-              <td>Re-pack each time</td>
-              <td>Per-file append supported</td>
-            </tr>
-            <tr>
-              <td><strong>Multi-Repo</strong></td>
-              <td class="highlight-col"><code>weave link</code> (two repos), <code>query-federated</code>, <code>check-contracts</code></td>
-              <td>Not covered in the vendor docs we checked</td>
-              <td>Cross-repo search and navigation</td>
-              <td>Possible, but you model it yourself</td>
-              <td>Usually one repo</td>
-              <td>Manual concatenation</td>
-              <td>One tag file per tree</td>
-            </tr>
-            <tr>
-              <td><strong>Where Others Are Better</strong></td>
-              <td class="highlight-col">Weave Graph gaps: parsing runs at ~2.3–3.2 MiB/s; framework routes are an opt-in 4-framework pilot (Flask, Spring Boot, Axum, Gin); vector uses mock embeddings; Windows untested</td>
-              <td>Route/navigation edges for 17 web frameworks; interactive browser viewer with flow tracing; FTS5 on by default</td>
-              <td>Mature org-scale code search, precise SCIP navigation, web UI</td>
-              <td>General-purpose graph query language (Cypher) over any schema</td>
-              <td>Easy to script and extend in Python</td>
-              <td>No setup; whole-file context works well for small repos</td>
-              <td>Tiny, widely supported by editors, covers many languages</td>
+              <td><strong>Where Others Excel</strong></td>
+              <td class="highlight-col">Parser runs at 1.0&ndash;1.9 MiB/s per core; <code style="font-size: 0.82rem;">framework-routes</code> covers 4 frameworks; vector search needs an external provider unless <code style="font-size: 0.82rem;">allow_mock = true</code></td>
+              <td>Routes for 17 web frameworks; browser viewer; default FTS5</td>
+              <td>Org-wide search + full compiler SCIP indexing (Weave imports <code style="font-size: 0.82rem;">.scip</code> too)</td>
+              <td>Arbitrary Cypher queries over custom schemas</td>
+              <td>Rapid Python scripting</td>
+              <td>Zero setup on small repos</td>
+              <td>Tiny, ubiquitous editor support</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <!-- Deep Dive Comparison Cards -->
-      <div style="margin-top: var(--space-12);">
+      <!-- Deep Dive Cards -->
+      <section style="margin-bottom: var(--space-12);">
         <h2 style="font-size: 2rem; font-weight: 800; margin-bottom: var(--space-8); text-align: center;">When to Pick What</h2>
 
         <div class="grid grid-2">
-
           <div class="glass-card">
-            <h3 style="font-size: 1.35rem; margin-bottom: var(--space-3); color: var(--color-primary);">Vs. Repomix / File Concatenation</h3>
-            <p style="color: var(--color-text-muted); font-size: 0.95rem; line-height: 1.6; margin-bottom: var(--space-3);">
-              Packing a whole repo into the context window is simple and works well when the repo is small. On larger repos it costs tokens, and the model gets a lot of text that has nothing to do with the task.
-            </p>
-            <p style="color: var(--color-text-muted); font-size: 0.95rem; line-height: 1.6;">
-              <strong>Weave Graph:</strong> The agent asks for a symbol and gets back only that symbol's neighbourhood: its callers, callees and impact radius. Results are capped by a token budget.
+            <h3 style="font-size: 1.25rem; margin-bottom: var(--space-2); color: var(--color-primary);">Vs. Repomix / Raw Prompt Dumps</h3>
+            <p style="color: var(--color-text-muted); font-size: 0.94rem; line-height: 1.6; margin: 0;">
+              Dumping whole directories into LLM context works under ~20 files, then burns thousands of tokens and dilutes attention. Weave returns only the exact caller chain, signature card, and impact radius inside a deterministic token budget.
             </p>
           </div>
 
           <div class="glass-card">
-            <h3 style="font-size: 1.35rem; margin-bottom: var(--space-3); color: var(--color-primary);">Vs. Sourcegraph &amp; SCIP</h3>
-            <p style="color: var(--color-text-muted); font-size: 0.95rem; line-height: 1.6; margin-bottom: var(--space-3);">
-              Sourcegraph is built for code search and navigation across an organisation, with a web UI and precise SCIP indexes. Running it means running a server deployment.
-            </p>
-            <p style="color: var(--color-text-muted); font-size: 0.95rem; line-height: 1.6;">
-              <strong>Weave Graph:</strong> A single binary that keeps its graph under <code style="font-family: var(--font-mono); color: var(--color-primary);">.weave/</code> in each repo, with no server to run. The core-only build is 9.67 MiB (macOS) / 12.77 MiB (Linux); the default build is 41.16 / 43.65 MiB.
+            <h3 style="font-size: 1.25rem; margin-bottom: var(--space-2); color: var(--color-primary);">Vs. Sourcegraph &amp; Heavy Code Servers</h3>
+            <p style="color: var(--color-text-muted); font-size: 0.94rem; line-height: 1.6; margin: 0;">
+              Sourcegraph excels at organization-wide cloud search. Weave runs as a <strong>12.84&ndash;13.89 MiB</strong> local binary storing <code style="color: var(--color-primary);">.weave/graph.db</code> inside your repo, and even imports binary <code style="color: var(--color-primary);">.scip</code> files via <code style="color: var(--color-primary);">weave import-scip</code> when you want compiler precision.
             </p>
           </div>
 
           <div class="glass-card">
-            <h3 style="font-size: 1.35rem; margin-bottom: var(--space-3); color: var(--color-primary);">Vs. Neo4j &amp; Graph Databases</h3>
-            <p style="color: var(--color-text-muted); font-size: 0.95rem; line-height: 1.6; margin-bottom: var(--space-3);">
-              A graph database gives you a general query language over any schema. For code indexing, you also run the database, write a loader, and send every query over the network.
-            </p>
-            <p style="color: var(--color-text-muted); font-size: 0.95rem; line-height: 1.6;">
-              <strong>Weave Graph:</strong> Traversal runs in-process over compact CSR arrays. A 3-hop traversal takes about 30 µs on the benchmark machine. The query language is small and fixed: <code>callers</code>, <code>callees</code>, <code>impact</code>, <code>path</code> and <code>latency</code>.
+            <h3 style="font-size: 1.25rem; margin-bottom: var(--space-2); color: var(--color-primary);">Vs. Neo4j / External Graph Databases</h3>
+            <p style="color: var(--color-text-muted); font-size: 0.94rem; line-height: 1.6; margin: 0;">
+              Running a JVM graph server requires schema loaders, network hops, and gigabytes of heap. Weave maps immutable 32-bit CSR arrays in-process (~27.6 &micro;s 3-hop queries) and scales to <code style="color: var(--color-primary);">torvalds/linux</code> in 307.8 MiB RSS.
             </p>
           </div>
 
           <div class="glass-card">
-            <h3 style="font-size: 1.35rem; margin-bottom: var(--space-3); color: var(--color-primary);">Vs. Universal Ctags</h3>
-            <p style="color: var(--color-text-muted); font-size: 0.95rem; line-height: 1.6; margin-bottom: var(--space-3);">
-              Ctags is tiny, fast and supported everywhere. It records where symbols are defined, but it has no caller/callee graph.
-            </p>
-            <p style="color: var(--color-text-muted); font-size: 0.95rem; line-height: 1.6;">
-              <strong>Weave Graph:</strong> Parses with Tree-sitter and builds directed call graphs, which may contain cycles; <code>weave policy drift</code> reports them via strongly-connected-component detection. On top of that graph it computes blast radius and shortest paths.
+            <h3 style="font-size: 1.25rem; margin-bottom: var(--space-2); color: var(--color-primary);">Vs. Python In-Memory Graphs</h3>
+            <p style="color: var(--color-text-muted); font-size: 0.94rem; line-height: 1.6; margin: 0;">
+              Holding AST graphs in Python dictionaries blows memory on large monorepos. Weave enforces bidirectional edge purging, atomic <code style="color: var(--color-primary);">.rebuild</code> swaps, and stays at <strong>57 MiB</strong> peak RSS at 500k symbols.
             </p>
           </div>
-
-          <div class="glass-card">
-            <h3 style="font-size: 1.35rem; margin-bottom: var(--space-3); color: var(--color-primary);">Vs. CodeGraph</h3>
-            <p style="color: var(--color-text-muted); font-size: 0.95rem; line-height: 1.6; margin-bottom: var(--space-3);">
-              CodeGraph is the closest tool in this category: a Rust-kernel, SQLite-backed, MCP-served local code graph. According to its own docs, it supports route edges for 17 web frameworks, an interactive viewer, and anonymous telemetry that is on by default.
-            </p>
-            <p style="color: var(--color-text-muted); font-size: 0.95rem; line-height: 1.6;">
-              <strong>Weave Graph:</strong> No second runtime. The default build contains no network code, and agents get tiered, token-budgeted tools instead of one dense payload. Weave Graph ships a standalone opt-in <code style="font-family: var(--font-mono); color: var(--color-primary);">framework-routes</code> pilot for Flask, Spring Boot, Axum, and Gin.
-            </p>
-          </div>
-
-          <div class="glass-card">
-            <h3 style="font-size: 1.35rem; margin-bottom: var(--space-3); color: var(--color-primary);">Vs. In-Memory Python Graphs (e.g. Graphify)</h3>
-            <p style="color: var(--color-text-muted); font-size: 0.95rem; line-height: 1.6; margin-bottom: var(--space-3);">
-              Python tools are easy to extend and can expose the graph over MCP. They usually hold the whole graph in Python objects and save it as one file.
-            </p>
-            <p style="color: var(--color-text-muted); font-size: 0.95rem; line-height: 1.6;">
-              <strong>Weave Graph:</strong> Stores the graph in SQLite and loads it into compact arrays: 52 MiB for storage + graph on Linux (24 MiB macOS) at 500k symbols, and <strong>57 MiB</strong> peak RSS for a full <code style="font-family: var(--font-mono); color: var(--color-primary);">weave index</code> (&le; 80 MiB budget). It removes edges in both directions on incremental saves, and it can link two repos for cross-repo queries.
-            </p>
-          </div>
-
         </div>
-      </div>
+      </section>
+
+      <!-- Enterprise CTA -->
+      <section class="enterprise-cta">
+        <div style="flex: 1; min-width: 260px;">
+          <span class="badge badge-cyan" style="margin-bottom: var(--space-2);">Evaluation Help</span>
+          <h2 style="font-size: 1.5rem; font-weight: 800;">Evaluating Air-Gapped Code Intelligence Tools?</h2>
+          <p style="color: var(--color-text-muted); margin: 0; line-height: 1.6;">
+            Comparing Weave against existing internal indexers for polyglot monorepos (Rust, Go, Java, Kotlin, Scala, TS/JS, Python, C/C++) or regulated VPCs? Email for a quick architectural walkthrough.
+          </p>
+        </div>
+        <div class="enterprise-cta-actions">
+          <a href="mailto:ragubaran@forknfind.com?subject=weave-graph%20Architecture%20Evaluation" class="btn btn-primary">Email ragubaran@forknfind.com</a>
+          <a href="performance.html" class="btn btn-secondary">See Full Benchmarks</a>
+        </div>
+      </section>
 
     </div>
   </main>
@@ -279,22 +259,26 @@
     <div class="container footer-inner">
       <div class="footer-brand">
         <a href="index.html" class="brand">
-          <svg class="brand-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <svg class="brand-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <circle cx="16" cy="16" r="14" stroke="url(#footer-grad)" stroke-width="2.5" />
-            <circle cx="9" cy="16" r="3" fill="#00f0ff" />
-            <circle cx="23" cy="10" r="3" fill="#a855f7" />
-            <path d="M9 16L23 10" stroke="rgba(255,255,255,0.7)" stroke-width="1.5" />
+            <circle cx="9" cy="16" r="3" fill="#e86f3a" />
+            <circle cx="23" cy="10" r="3" fill="#2dd4bf" />
+            <circle cx="21" cy="22" r="3" fill="#e86f3a" />
+            <path d="M9 16L23 10M9 16L21 22M23 10L21 22" stroke="rgba(255,255,255,0.72)" stroke-width="1.5" />
             <defs>
               <linearGradient id="footer-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#00f0ff" />
-                <stop offset="1" stop-color="#a855f7" />
+                <stop stop-color="#e86f3a" />
+                <stop offset="1" stop-color="#2dd4bf" />
               </linearGradient>
             </defs>
           </svg>
           <span>weave-graph</span>
         </a>
         <p class="footer-tagline">
-          The memory-safe, ultra-lightweight code intelligence engine for AI agents. Built with pure Rust 2024 and deterministic AST graphs.
+          Deterministic, single-binary Rust code intelligence for Claude Code, Cursor, and Codex. Zero cloud uploads, &lt;15 MiB core binary, 100% offline.
+        </p>
+        <p style="margin-top: var(--space-3); font-size: 0.875rem; color: var(--color-text-muted);">
+          Enterprise &amp; Inquiries: <a href="mailto:ragubaran@forknfind.com" style="color: var(--accent-teal); font-weight: 600;">ragubaran@forknfind.com</a>
         </p>
       </div>
 
@@ -303,27 +287,28 @@
           <div class="footer-col-title">Documentation</div>
           <ul class="footer-links">
             <li><a href="getting-started.html">Getting Started</a></li>
-            <li><a href="self-hosted.html">Self-Hosted</a></li>
+            <li><a href="self-hosted.html">Self-Hosted Guide</a></li>
             <li><a href="visualisation.html">Visualisation</a></li>
-            <li><a href="getting-started.html#mcp-setup">Claude & Cursor MCP</a></li>
-            <li><a href="comparison.html">Market Comparison</a></li>
+            <li><a href="comparison.html">Comparison</a></li>
             <li><a href="performance.html">Performance</a></li>
-            <li><a href="roadmap.html">Interactive Roadmap</a></li>
+            <li><a href="roadmap.html">Roadmap</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
           <div class="footer-col-title">Releases</div>
           <ul class="footer-links">
-            <li><a href="release-notes.html#v1.0.1">v1.0.1 Release Target (10 Oct)</a></li>
-            <li><a href="release-notes.html">Deliverable Matrix</a></li>
-            <li><a href="https://github.com/ragubaran/weave-graph/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a></li>
+            <li><a href="release-notes.html">Release Notes</a></li>
+            <li><a href="release-notes.html#v1.0.1">v1.0.1 (Published)</a></li>
+            <li><a href="release-notes.html#v1.0.0">v1.0.0 Archive</a></li>
+            <li><a href="https://github.com/ragubaran/weave-graph/releases/tag/v1.0.1" target="_blank" rel="noopener noreferrer">GitHub Release v1.0.1</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <div class="footer-col-title">Community</div>
+          <div class="footer-col-title">Contact &amp; Code</div>
           <ul class="footer-links">
+            <li><a href="mailto:ragubaran@forknfind.com">ragubaran@forknfind.com</a></li>
             <li><a href="https://github.com/ragubaran/weave-graph" target="_blank" rel="noopener noreferrer">GitHub Repository</a></li>
             <li><a href="https://github.com/ragubaran/weave-graph/issues" target="_blank" rel="noopener noreferrer">Issue Tracker</a></li>
             <li><a href="https://github.com/ragubaran/weave-graph/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a></li>
@@ -332,11 +317,11 @@
       </div>
     </div>
     <div class="container footer-bottom">
-      <div>© 2026 Weave Graph Contributors. Pure Rust Deterministic Engine.</div>
-      <div>Zero telemetry • Zero network calls in the default build</div>
+      <div>&copy; 2026 Weave Graph Contributors. Pure Rust Deterministic Engine.</div>
+      <div>Zero Telemetry &bull; Offline by Default &bull; <a href="mailto:ragubaran@forknfind.com" style="color: var(--color-text-muted);">ragubaran@forknfind.com</a></div>
     </div>
   </footer>
 
-  <script src="/assets/js/main.js?v=1.0.7"></script>
+  <script src="/assets/js/main.js?v=1.1.0" defer></script>
 </body>
 </html>

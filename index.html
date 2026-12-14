@@ -3,42 +3,131 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Weave Graph | Local Code Graph for AI Coding Agents</title>
-  <meta name="description" content="Weave Graph is an offline code graph engine written in Rust. It indexes your repository with Tree-sitter and gives AI coding agents callers, callees, and change impact over MCP (12 tools, stdio or loopback HTTP). MIT licensed.">
-  <meta name="keywords" content="weave-graph, code graph, MCP server, rust, tree-sitter, ast, code intelligence, claude code, blast radius, ci">
+  <title>weave-graph v1.0.1 | Offline Rust MCP Call-Graph &amp; Blast-Radius Engine</title>
+  <meta name="description" content="Give Claude Code, Cursor, and Codex deterministic call-graph and blast-radius awareness—100% offline in a 13.45 MiB pure-Rust binary (<80 MiB RAM at 500k symbols, 1m16s on Kubernetes).">
+  <meta name="keywords" content="weave-graph, weave, mcp server, claude code mcp, cursor mcp, codex mcp, rust code graph, tree-sitter, static analysis, blast radius, offline code intelligence, polyglot monorepo, multi-language code graph, rust, go, typescript, python, java, kotlin, scala, air-gapped code review">
+  <meta name="author" content="Ragubaran (ragubaran@forknfind.com)">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://weave-graph.netlify.app/">
 
   <!-- Open Graph -->
-  <meta property="og:title" content="Weave Graph: a local code graph for AI coding agents">
-  <meta property="og:description" content="Index a repository into a local call graph and give AI coding agents callers, callees, and change impact over MCP. Offline by default, MIT licensed.">
+  <meta property="og:site_name" content="weave-graph">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="/assets/img/favicon.svg">
+  <meta property="og:url" content="https://weave-graph.netlify.app/">
+  <meta property="og:title" content="weave-graph v1.0.1 — Offline Rust MCP Server for Call-Graph &amp; Blast-Radius Analysis">
+  <meta property="og:description" content="Stop burning AI tokens on grep loops. Index 500k symbols in 57 MiB RAM, Kubernetes in 1m16s, and Linux in 5m01s—100% offline with query-layer RBAC and deterministic PR review.">
+  <meta property="og:image" content="https://weave-graph.netlify.app/assets/img/og-card.svg">
+  <meta property="og:image:alt" content="weave-graph v1.0.1: 57 MiB RSS at 500k symbols, 13.45 MiB Rust binary, 1m16s Kubernetes, 100% Offline">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="weave-graph v1.0.1 — Offline Rust MCP Server for Code Intelligence">
+  <meta name="twitter:description" content="Deterministic Tree-sitter + SQLite + CSR call graph for Claude Code, Cursor, and enterprise CI. 57 MiB RSS at 500k symbols, 1m16s on Kubernetes.">
+  <meta name="twitter:image" content="https://weave-graph.netlify.app/assets/img/og-card.svg">
 
   <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="/assets/css/variables.css?v=1.0.7">
-  <link rel="stylesheet" href="/assets/css/animations.css?v=1.0.7">
-  <link rel="stylesheet" href="/assets/css/main.css?v=1.0.7">
-  <link rel="stylesheet" href="/assets/css/components.css?v=1.0.7">
+  <link rel="stylesheet" href="/assets/css/variables.css?v=1.1.0">
+  <link rel="stylesheet" href="/assets/css/animations.css?v=1.1.0">
+  <link rel="stylesheet" href="/assets/css/main.css?v=1.1.0">
+  <link rel="stylesheet" href="/assets/css/components.css?v=1.1.0">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "weave-graph",
+        "alternateName": "weave",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Linux, macOS, Windows",
+        "softwareVersion": "1.0.1",
+        "license": "https://opensource.org/licenses/MIT",
+        "url": "https://weave-graph.netlify.app/",
+        "downloadUrl": "https://github.com/ragubaran/weave-graph/releases/tag/v1.0.1",
+        "codeRepository": "https://github.com/ragubaran/weave-graph",
+        "description": "Deterministic, 100% offline Rust code-intelligence and architecture-governance engine using Tree-sitter, embedded SQLite, and 32-bit CSR graphs over CLI and MCP.",
+        "featureList": [
+          "13 MCP tools for Claude Code, Cursor, and Codex over stdio or loopback HTTP",
+          "Single-pass edges.spill indexing and bounded heuristic fan-out",
+          "Contentless-delete FTS5 lexical search and optional sqlite-vec retrieval",
+          "Deterministic PR blast-radius and risk-scored weave pr-review",
+          "Query-layer RBAC masking, SCIM 2.0 provisioning, policy-lint, and SCIP import",
+          "Pluggable AST + 40-dim SimHash code hygiene scorer"
+        ]
+      },
+      {
+        "@type": "Organization",
+        "name": "Weave Graph",
+        "url": "https://weave-graph.netlify.app/",
+        "sameAs": ["https://github.com/ragubaran/weave-graph"],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "email": "ragubaran@forknfind.com",
+          "contactType": "enterprise sales and technical consulting"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does weave-graph send source code to the cloud or require an LLM API key?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The core graph engine parses repositories locally with Tree-sitter, stores edges in SQLite (.weave/graph.db), and answers CLI and loopback MCP queries 100% offline with zero network calls or API keys."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How fast does weave v1.0.1 index large repositories like Kubernetes or the Linux kernel?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "On a 6-vCPU Linux VM, weave-core v1.0.1 indexes kubernetes/kubernetes (383 MiB) in 1m16.40s at 209.4 MiB RSS (303.5 MiB DB) and torvalds/linux (1.9 GiB, 1.36M symbols) in 5m01.33s at 307.8 MiB RSS (972.7 MiB DB)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I connect weave to Claude Code, Cursor, or Codex?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Run weave init --mode single and weave index inside your repository. weave init automatically configures .mcp.json with command weave serve --mcp on loopback stdio."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between weave and weave-custom?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "weave (13.45 MiB Linux x86_64) bundles docs, multi-repo federation, FTS5 search, and vector plumbing. weave-custom (13.89 MiB) adds air-gapped enterprise governance: query-layer RBAC, SCIM 2.0, policy-lint, deterministic weave pr-review, otel overlays, and signed hub sync."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <!-- Navigation Header -->
   <header class="navbar">
     <div class="container navbar-inner">
       <a href="index.html" class="brand">
-        <svg class="brand-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg class="brand-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <circle cx="16" cy="16" r="14" stroke="url(#logo-grad)" stroke-width="2.5" />
-          <circle cx="9" cy="16" r="3" fill="#00f0ff" />
-          <circle cx="23" cy="10" r="3" fill="#a855f7" />
-          <circle cx="21" cy="22" r="3" fill="#00f0ff" />
-          <path d="M9 16L23 10M9 16L21 22M23 10L21 22" stroke="rgba(255,255,255,0.7)" stroke-width="1.5" />
+          <circle cx="9" cy="16" r="3" fill="#e86f3a" />
+          <circle cx="23" cy="10" r="3" fill="#2dd4bf" />
+          <circle cx="21" cy="22" r="3" fill="#e86f3a" />
+          <path d="M9 16L23 10M9 16L21 22M23 10L21 22" stroke="rgba(255,255,255,0.75)" stroke-width="1.5" />
           <defs>
             <linearGradient id="logo-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#00f0ff" />
-              <stop offset="1" stop-color="#a855f7" />
+              <stop stop-color="#e86f3a" />
+              <stop offset="1" stop-color="#2dd4bf" />
             </linearGradient>
           </defs>
         </svg>
@@ -46,8 +135,8 @@
         <span class="badge badge-cyan brand-badge">v1.0.1</span>
       </a>
 
-      <nav class="nav-links">
-        <a href="index.html" class="active">Overview</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html" class="active" aria-current="page">Overview</a>
         <a href="getting-started.html">Getting Started</a>
         <a href="self-hosted.html">Self-Hosted</a>
         <a href="visualisation.html">Visualisation</a>
@@ -58,63 +147,60 @@
       </nav>
 
       <div class="nav-actions">
-        <a href="https://github.com/ragubaran/weave-graph" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding: 0.5rem 0.85rem;" title="GitHub Repository">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        <a href="https://github.com/ragubaran/weave-graph" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding: 0.5rem 0.85rem;" title="GitHub Repository" aria-label="GitHub Repository">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
         </a>
-        <a href="getting-started.html" class="btn btn-primary">Install CLI</a>
-        <button class="mobile-menu-toggle" aria-label="Toggle Navigation">☰</button>
+        <a href="#quick-start" class="btn btn-primary">Download v1.0.1</a>
+        <button class="mobile-menu-toggle" aria-label="Toggle Navigation">&#9776;</button>
       </div>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <main>
+  <main id="main-content">
     <section class="hero-section">
       <div class="container">
-        <div class="hero-pill">
-          <span class="animate-pulse">⚡</span>
-          <span>v1.0.1 Planned Release: 10 October 2026 • Offline by default • Pure Rust • Self-hostable</span>
-        </div>
+        <a href="https://github.com/ragubaran/weave-graph/releases/tag/v1.0.1" target="_blank" rel="noopener noreferrer" class="hero-pill">
+          <span>&#9679;</span>
+          <span>v1.0.1 Released • Linux / macOS / Windows Binaries • 100% Offline • MIT Licensed</span>
+        </a>
 
         <h1 class="hero-title">
-          A local <span class="gradient-text">code graph</span><br>
-          for AI coding agents.
+          Instant <span class="gradient-text">call-graph &amp; blast-radius</span> awareness for AI agents.
         </h1>
 
         <p class="hero-subtitle">
-          Weave Graph indexes your repository into a call graph on your machine and gives coding agents callers, callees, and change impact over MCP, so they read the few symbols that matter instead of whole files.
+          Give Claude Code, Cursor, Codex, and enterprise CI deterministic callers, impact radius, and policy checks without burning tokens on grep loops or uploading code to the cloud—in a single ~13.5 MiB Rust binary under 80 MiB RAM.
         </p>
 
         <div class="hero-cta-group">
-          <a href="#quick-start" class="btn btn-primary btn-lg">Quick start →</a>
+          <a href="#quick-start" class="btn btn-primary btn-lg">Quick Start (v1.0.1) →</a>
+          <a href="self-hosted.html#enterprise-contact" class="btn btn-secondary btn-lg">Enterprise &amp; Polyglot Monorepos</a>
           <a href="https://github.com/ragubaran/weave-graph" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-lg">GitHub</a>
         </div>
 
-        <!-- Metric Cards -->
         <div class="stats-grid">
           <div class="stat-card">
-            <span class="stat-badge">Met &lt; 15 MiB</span>
-            <span class="stat-number">9.67 MiB</span>
-            <div class="stat-label">Core-only binary (macOS)<br><span style="font-size: 0.75rem; color: var(--color-text-muted); font-weight: 400; display: block; margin-top: 3px;"><code>12.77 MiB</code> on Linux x86_64 (<code>--no-default-features</code>, 8 languages). Default build: 41.16 / 43.65 MiB.</span></div>
+            <span class="stat-badge">Published v1.0.1</span>
+            <span class="stat-number">13.45 MiB</span>
+            <div class="stat-label">Single Rust binary (<code>weave</code>, Linux)<br><span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 400; display: block; margin-top: 3px;"><code>12.84 MiB</code> core-only (<code>9.67 MiB</code> macOS), <code>13.89 MiB</code> <code>weave-custom</code>.</span></div>
           </div>
           <div class="stat-card">
             <span class="stat-badge">Met &le; 80 MiB</span>
             <span class="stat-number">57 MiB</span>
-            <div class="stat-label">Full 500k-symbol index RSS (Linux)<br><span style="font-size: 0.75rem; color: var(--color-text-muted); font-weight: 400; display: block; margin-top: 3px;">MCP 200-query session: <code>13 MiB</code> (<code>3 ms/q</code>); <code>weave search</code>: <code>6.5 MiB</code>. <a href="performance.html">Details</a></span></div>
+            <div class="stat-label">Peak RSS at 500k symbols<br><span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 400; display: block; margin-top: 3px;">200-query MCP session: <code>13 MiB</code> (<code>3 ms/q</code>). <a href="performance.html">Full Benchmarks</a></span></div>
           </div>
           <div class="stat-card">
-            <span class="stat-badge">MCP</span>
-            <span class="stat-number">12</span>
-            <div class="stat-label">Agent tools<br><span style="font-size: 0.75rem; color: var(--color-text-muted); font-weight: 400; display: block; margin-top: 3px;">(7 core + 5 feature-gated)</span></div>
+            <span class="stat-badge">Real Monorepo</span>
+            <span class="stat-number">1m16s</span>
+            <div class="stat-label"><code>kubernetes/kubernetes</code> (383 MiB)<br><span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 400; display: block; margin-top: 3px;"><code>303.5 MiB</code> DB (<code>21.2×</code> faster). Linux kernel <code>1.36M</code> syms: <code>5m01s</code>.</span></div>
           </div>
           <div class="stat-card">
-            <span class="stat-badge">Measured</span>
-            <span class="stat-number">~28 µs</span>
-            <div class="stat-label">3-hop call traversal<br><span style="font-size: 0.75rem; color: var(--color-text-muted); font-weight: 400; display: block; margin-top: 3px;">(27.6 µs Criterion bench; <code>93.88%</code> / <code>91.98%</code> test coverage; <a href="performance.html">details</a>)</span></div>
+            <span class="stat-badge">100% Recall</span>
+            <span class="stat-number">13 Tools</span>
+            <div class="stat-label">Localhost MCP &amp; CLI queries<br><span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 400; display: block; margin-top: 3px;"><code>7.46–9.06 ms</code> CLI callers (<code>1.64–2.83 ms/call</code> batched MCP).</span></div>
           </div>
         </div>
 
-        <!-- Interactive Terminal Simulator -->
         <div class="playground-box">
           <div class="playground-nav">
             <button class="playground-btn active" data-query="callers">callers()</button>
@@ -132,7 +218,7 @@
                     <span class="terminal-dot yellow"></span>
                     <span class="terminal-dot green"></span>
                   </div>
-                  <div class="terminal-title">weave query (illustrative output)</div>
+                  <div class="terminal-title">weave query / MCP output</div>
                 </div>
                 <div class="terminal-body" style="min-height: 200px;">
                   <div class="terminal-line">
@@ -147,13 +233,13 @@
 
             <div class="playground-right">
               <h4 style="margin-bottom: var(--space-3); font-size: 1.1rem; color: var(--color-text-main);">Context window impact</h4>
-              <p style="font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: var(--space-4);">
-                Instead of pasting whole files to find a symbol's callers, the agent gets the sub-graph it asked for.
+              <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: var(--space-4);">
+                Instead of grepping 12 files to find a function's callers, your AI agent retrieves only the exact sub-graph and spans it needs.
               </p>
 
               <div class="token-comparison-bar">
                 <div class="token-bar-label">
-                  <span>Raw file concatenation</span>
+                  <span>Raw multi-file concatenation</span>
                   <span class="tokens-raw" style="color: #ff5f56; font-weight: 600;">28,450 tokens</span>
                 </div>
                 <div class="token-bar-outer">
@@ -164,302 +250,206 @@
               <div class="token-comparison-bar">
                 <div class="token-bar-label">
                   <span>Weave Graph sub-graph</span>
-                  <span class="tokens-weave" style="color: var(--color-primary); font-weight: 600;">820 tokens</span>
+                  <span class="tokens-weave" style="color: var(--accent-cyan); font-weight: 600;">820 tokens</span>
                 </div>
                 <div class="token-bar-outer">
                   <div class="token-bar-fill weave"></div>
                 </div>
               </div>
 
-              <p style="margin-top: var(--space-4); font-size: 0.8rem; color: var(--color-text-muted);">
-                Illustrative example, not a captured run. Output and token counts vary by repository and query.
+              <p style="margin-top: var(--space-4); font-size: 0.8rem; color: var(--text-muted);">
+                Illustrative sub-graph example; measured multi-language query benchmarks are published in <a href="performance.html">Performance</a>.
               </p>
             </div>
           </div>
         </div>
-
       </div>
     </section>
 
-    <!-- 3-Tier Architecture Section -->
-    <section class="section" style="background: rgba(13, 17, 23, 0.5); border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border);">
+    <!-- Core Architecture & v1.0.1 Capabilities -->
+    <section class="section" style="background: rgba(14, 19, 27, 0.72); border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border);">
       <div class="container">
         <div style="text-align: center; max-width: 780px; margin: 0 auto var(--space-10);">
-          <span class="badge badge-purple" style="margin-bottom: var(--space-2);">Core Engine + MCP</span>
-          <h2 style="font-size: 2.25rem; font-weight: 800; letter-spacing: -0.02em;">A deterministic graph, served over MCP</h2>
-          <p style="color: var(--color-text-muted); font-size: 1.05rem;">
-            The graph engine parses and stores your repository locally, and coding agents query it over MCP. An experimental local-SLM router is also available.
+          <span class="badge badge-cyan" style="margin-bottom: var(--space-2);">Deterministic Core • Released in v1.0.1</span>
+          <h2 style="font-size: 2.25rem; font-weight: 800;">What <code>weave v1.0.1</code> adds to your engineering workflow</h2>
+          <p style="color: var(--text-secondary); font-size: 1.05rem;">
+            Zero-cloud Tree-sitter indexing, single-pass <code>edges.spill</code> persistence, lazy CSR MCP loading, deterministic PR risk scoring, and air-gapped RBAC governance.
           </p>
         </div>
 
         <div class="grid grid-3">
-          <div class="glass-card" style="border-top: 3px solid var(--color-primary);">
+          <article class="glass-card" style="border-top: 3px solid var(--accent-rust);">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-3);">
-              <span class="badge badge-cyan">Core Engine</span>
-              <span style="font-size: 0.8rem; color: var(--color-text-muted); font-family: var(--font-mono);">~30 µs traversal</span>
+              <span class="badge badge-purple">MCP Engine</span>
+              <span style="font-size: 0.8rem; color: var(--text-muted); font-family: var(--font-mono);">13 tools</span>
             </div>
-            <h3 style="font-size: 1.25rem; margin-bottom: var(--space-2);">Zero-LLM Core Engine</h3>
-            <p style="color: var(--color-text-muted); font-size: 0.9rem; line-height: 1.6; margin-bottom: var(--space-4);">
-              Tree-sitter parsers, SQLite WAL storage, and a compact uint32 CSR adjacency matrix. Runs fully offline with no network calls in the default build.
+            <h3 style="font-size: 1.25rem; margin-bottom: var(--space-2);">13 Deterministic MCP Tools</h3>
+            <p style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.6; margin-bottom: var(--space-4);">
+              Loopback stdio &amp; HTTP MCP server with dynamic spec negotiation (<code>2025-06-18</code>), lazy <code>CsrGraph</code> loading, token-budgeted <code>weave_explore</code>, <code>weave_find_all</code>, <code>weave_check_freshness</code>, and <code>weave_verify</code>.
             </p>
-            <div style="font-size: 0.8rem; color: var(--color-primary); font-family: var(--font-mono);">weave index • weave query • weave verify</div>
-          </div>
+            <div style="font-size: 0.8rem; color: var(--accent-rust-bright); font-family: var(--font-mono);">weave serve --mcp • Claude • Cursor • Codex</div>
+          </article>
 
-          <div class="glass-card" style="border-top: 3px solid var(--color-secondary);">
+          <article class="glass-card" style="border-top: 3px solid var(--accent-cyan);">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-3);">
-              <span class="badge" style="background: rgba(251,113,133,0.15); color: #fb7185; border: 1px solid rgba(251,113,133,0.3);">Experimental</span>
-              <span style="font-size: 0.8rem; color: var(--color-text-muted); font-family: var(--font-mono);">0.5B–3B GGUF</span>
+              <span class="badge badge-cyan">v1.0.1 Speed</span>
+              <span style="font-size: 0.8rem; color: var(--text-muted); font-family: var(--font-mono);">21× faster k8s</span>
             </div>
-            <h3 style="font-size: 1.25rem; margin-bottom: var(--space-2);">Local Intent Router (weave ask)</h3>
-            <p style="color: var(--color-text-muted); font-size: 0.9rem; line-height: 1.6; margin-bottom: var(--space-4);">
-              A local SLM that routes natural-language terminal queries to graph queries, with no cloud data egress. Not part of the core value proposition &mdash; still experimental.
+            <h3 style="font-size: 1.25rem; margin-bottom: var(--space-2);">Single-Pass <code>edges.spill</code> &amp; Contentless FTS5</h3>
+            <p style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.6; margin-bottom: var(--space-4);">
+              Eliminates duplicate Tree-sitter parsing during full rebuilds, caps <code>AMBIGUOUS_HEURISTIC</code> fan-out (<code>&lt;=16</code>), uses contentless-delete FTS5, and gates mock vectors (<code>vector.allow_mock = false</code>).
             </p>
-            <div style="font-size: 0.8rem; color: var(--color-secondary); font-family: var(--font-mono);">weave ask • weave slm pull • weave journal</div>
-          </div>
+            <div style="font-size: 0.8rem; color: var(--accent-cyan); font-family: var(--font-mono);">303.5 MiB k8s DB • 972.7 MiB Linux DB</div>
+          </article>
 
-          <div class="glass-card" style="border-top: 3px solid #27c93f;">
+          <article class="glass-card" style="border-top: 3px solid var(--accent-emerald);">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-3);">
-              <span class="badge badge-success">MCP</span>
-              <span style="font-size: 0.8rem; color: var(--color-text-muted); font-family: var(--font-mono);">12 tools</span>
+              <span class="badge badge-success">PR &amp; AI Safety</span>
+              <span style="font-size: 0.8rem; color: var(--text-muted); font-family: var(--font-mono);">weave-custom</span>
             </div>
-            <h3 style="font-size: 1.25rem; margin-bottom: var(--space-2);">Agent Integration</h3>
-            <p style="color: var(--color-text-muted); font-size: 0.9rem; line-height: 1.6; margin-bottom: var(--space-4);">
-              Stdio or loopback HTTP MCP server for Claude Code, Cursor, and other MCP clients. Agents get the sub-graph around a symbol instead of pasting whole files.
+            <h3 style="font-size: 1.25rem; margin-bottom: var(--space-2);">Risk-Scored <code>pr-review</code> &amp; <code>ai.invariants</code></h3>
+            <p style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.6; margin-bottom: var(--space-4);">
+              Aggregates blast radius, contract drift, <code>.weave/policy.yaml</code> violations, guardrail-tampering blockers, secret-pattern audits, and optional AST+SimHash <code>weave hygiene</code> (<code>+28 KiB</code>).
             </p>
-            <div style="font-size: 0.8rem; color: #27c93f; font-family: var(--font-mono);">weave serve --mcp • Claude • Cursor</div>
-          </div>
+            <div style="font-size: 0.8rem; color: var(--accent-emerald); font-family: var(--font-mono);">weave pr-review • weave verify • weave hygiene</div>
+          </article>
+        </div>
+
+        <div class="grid grid-3" style="margin-top: var(--space-6);">
+          <article class="glass-card">
+            <h3 style="font-size: 1.15rem; margin-bottom: var(--space-2);">Compiler-Exact SCIP Import</h3>
+            <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6; margin: 0;">
+              Import <code>.scip</code> indexes via <code style="color: var(--accent-cyan);">weave import-scip</code> using a zero-dependency protobuf wire decoder and merge <code>SCIP_PRECISE</code> edges alongside Tree-sitter call graphs.
+            </p>
+          </article>
+
+          <article class="glass-card">
+            <h3 style="font-size: 1.15rem; margin-bottom: var(--space-2);">29 Grammars + Long-Tail Fallback</h3>
+            <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6; margin: 0;">
+              8 core languages (Rust, Go, TypeScript, JS, Python, Java, C, C++) + 21 extended grammars (Kotlin, Scala, C#, Swift, PHP, Ruby, Zig, Elixir, Haskell, SQL, &hellip;) + regex fallback for Perl, Groovy, Julia, F#, Clojure, OCaml, Protobuf, GraphQL, CMake, and Dockerfiles.
+            </p>
+          </article>
+
+          <article class="glass-card">
+            <h3 style="font-size: 1.15rem; margin-bottom: var(--space-2);">Query-Layer RBAC &amp; SCIM 2.0</h3>
+            <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6; margin: 0;">
+              Enforces path-scoped masking (<code style="color: var(--accent-cyan);">--as &lt;subject&gt;</code>) directly inside SQLite/CSR queries across CLI, exports, reports, and MCP, plus signed hub snapshots (<code style="color: var(--accent-cyan);">weave sync</code>).
+            </p>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- Architectural Pillars -->
-    <section class="section">
-      <div class="container">
-        <div style="text-align: center; max-width: 700px; margin: 0 auto var(--space-12);">
-          <span class="badge badge-purple" style="margin-bottom: var(--space-3);">Engineering Principles</span>
-          <h2 style="font-size: 2.25rem; font-weight: 800; letter-spacing: -0.02em;">What agents get, and how</h2>
-          <p style="color: var(--color-text-muted); font-size: 1.05rem;">
-            Built from scratch in Rust with no cloud dependencies, a bounded memory footprint, and deterministic queries &mdash; the same input always produces the same graph.
-          </p>
-        </div>
-
-        <div style="margin-bottom: var(--space-3); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-text-muted);">For agents</div>
-        <div class="grid grid-3">
-          <div class="glass-card">
-            <div style="font-size: 2rem; margin-bottom: var(--space-4);">🤖</div>
-            <h3 style="font-size: 1.25rem; margin-bottom: var(--space-2);">MCP Server (12 tools)</h3>
-            <p style="color: var(--color-text-muted); font-size: 0.95rem; line-height: 1.6;">
-              Model Context Protocol over stdio or loopback HTTP for Claude Code, Cursor, and other MCP clients: repo map, file API, call trace, impact radius, and more &mdash; 7 core tools plus 5 feature-gated ones.
-            </p>
-          </div>
-
-          <div class="glass-card">
-            <div style="font-size: 2rem; margin-bottom: var(--space-4);">🧭</div>
-            <h3 style="font-size: 1.25rem; margin-bottom: var(--space-2);">Pre-flight Verification (weave verify)</h3>
-            <p style="color: var(--color-text-muted); font-size: 0.95rem; line-height: 1.6;">
-              Checks a file or range for phantom symbols before an agent's edit is applied, catching hallucinated references early.
-            </p>
-          </div>
-
-          <div class="glass-card">
-            <div style="font-size: 2rem; margin-bottom: var(--space-4);">📝</div>
-            <h3 style="font-size: 1.25rem; margin-bottom: var(--space-2);">Notes &amp; Search</h3>
-            <p style="color: var(--color-text-muted); font-size: 0.95rem; line-height: 1.6;">
-              Pin durable notes to symbols (<code style="font-family: var(--font-mono); color: var(--color-primary);">weave note pin</code>, feature: notes) and run full-text search over names, signatures, bodies, and doc comments (<code style="font-family: var(--font-mono); color: var(--color-primary);">weave search</code>, feature: fts).
-            </p>
-          </div>
-        </div>
-
-        <div style="margin: var(--space-8) 0 var(--space-3); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-text-muted);">For PR &amp; CI safety</div>
-        <div class="grid grid-3">
-          <div class="glass-card">
-            <div style="font-size: 2rem; margin-bottom: var(--space-4);">🎯</div>
-            <h3 style="font-size: 1.25rem; margin-bottom: var(--space-2);">PR Blast Radius (weave blast)</h3>
-            <p style="color: var(--color-text-muted); font-size: 0.95rem; line-height: 1.6;">
-              Three-dot merge-base git diff analysis of transitive callers touched by a PR, written as a ready-to-post Markdown or JSON report.
-            </p>
-          </div>
-
-          <div class="glass-card">
-            <div style="font-size: 2rem; margin-bottom: var(--space-4);">🛡️</div>
-            <h3 style="font-size: 1.25rem; margin-bottom: var(--space-2);">Boundary Contract Verifier</h3>
-            <p style="color: var(--color-text-muted); font-size: 0.95rem; line-height: 1.6;">
-              <code style="font-family: var(--font-mono); color: var(--color-primary);">weave check-contracts</code> hashes public interfaces to catch breaking changes and signature drift across linked repos in CI (feature: federation).
-            </p>
-          </div>
-
-          <div class="glass-card">
-            <div style="font-size: 2rem; margin-bottom: var(--space-4);">🪝</div>
-            <h3 style="font-size: 1.25rem; margin-bottom: var(--space-2);">Pre-push Hook (weave hooks)</h3>
-            <p style="color: var(--color-text-muted); font-size: 0.95rem; line-height: 1.6;">
-              <code style="font-family: var(--font-mono); color: var(--color-primary);">weave hooks install</code> writes a local, offline <code style="font-family: var(--font-mono); color: var(--color-primary);">pre-push</code> hook that runs an advisory blast-radius check and a contract check before every push.
-            </p>
-          </div>
-
-          <div class="glass-card">
-            <div style="font-size: 2rem; margin-bottom: var(--space-4);">🚦</div>
-            <h3 style="font-size: 1.25rem; margin-bottom: var(--space-2);">Risk-Scored PR Review (weave pr-review)</h3>
-            <p style="color: var(--color-text-muted); font-size: 0.95rem; line-height: 1.6;">
-              Aggregates blast radius, contract drift, policy violations, and phantom-symbol findings into one severity-ranked artifact (<code style="font-family: var(--font-mono); color: var(--color-primary);">blocker</code>/<code style="font-family: var(--font-mono); color: var(--color-primary);">warning</code>/<code style="font-family: var(--font-mono); color: var(--color-primary);">info</code>) with <code style="font-family: var(--font-mono); color: var(--color-primary);">--waive</code>/<code style="font-family: var(--font-mono); color: var(--color-primary);">--fail-on</code>, plus <code style="font-family: var(--font-mono); color: var(--color-primary);">--stack-base</code>/<code style="font-family: var(--font-mono); color: var(--color-primary);">--lane</code> for stacked branches and parallel lanes (feature: pr-review).
-            </p>
-          </div>
-        </div>
-
-        <div style="margin: var(--space-8) 0 var(--space-3); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-text-muted);">For multi-repo codebases</div>
-        <div class="grid grid-3">
-          <div class="glass-card">
-            <div style="font-size: 2rem; margin-bottom: var(--space-4);">🌐</div>
-            <h3 style="font-size: 1.25rem; margin-bottom: var(--space-2);">Multi-Repo Federation</h3>
-            <p style="color: var(--color-text-muted); font-size: 0.95rem; line-height: 1.6;">
-              Link two repositories (<code style="font-family: var(--font-mono); color: var(--color-primary);">weave link</code>) and query, report, or plan a migration across the boundary (feature: federation).
-            </p>
-          </div>
-
-          <div class="glass-card">
-            <div style="font-size: 2rem; margin-bottom: var(--space-4);">📑</div>
-            <h3 style="font-size: 1.25rem; margin-bottom: var(--space-2);">29 Language Grammars</h3>
-            <p style="color: var(--color-text-muted); font-size: 0.95rem; line-height: 1.6;">
-              8 core languages (Rust, Python, JavaScript, TypeScript, Go, Java, C, C++) plus 21 more via <code style="font-family: var(--font-mono); color: var(--color-primary);">lang-extended</code> (on by default), with further languages handled by best-effort surrogate grammars.
-            </p>
-          </div>
-
-          <div class="glass-card">
-            <div style="font-size: 2rem; margin-bottom: var(--space-4);">⚡</div>
-            <h3 style="font-size: 1.25rem; margin-bottom: var(--space-2);">CSR Adjacency Matrix</h3>
-            <p style="color: var(--color-text-muted); font-size: 0.95rem; line-height: 1.6;">
-              A compact <code style="font-family: var(--font-mono); color: var(--color-primary);">CompactCsr</code> layout (8 B/node + 4 B/edge forward) backs the in-memory graph. Storage + CSR stay at 52 MiB on Linux (24 MiB macOS) at 500k symbols, and full <code style="font-family: var(--font-mono); color: var(--color-primary);">weave index</code> peaks at <strong>57 MiB</strong> (&le; 80 MiB budget) &mdash; see <a href="performance.html">Performance</a>.
-            </p>
-          </div>
-        </div>
-
-        <div style="margin: var(--space-8) 0 var(--space-3); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-text-muted);">For governance</div>
-        <div class="grid grid-3">
-          <div class="glass-card">
-            <div style="font-size: 2rem; margin-bottom: var(--space-4);">🏢</div>
-            <h3 style="font-size: 1.25rem; margin-bottom: var(--space-2);">Self-Hosted Version</h3>
-            <p style="color: var(--color-text-muted); font-size: 0.95rem; line-height: 1.6;">
-              Query-layer RBAC with path scoping, SCIM 2.0 provisioning, and a centralized snapshot registry (<code style="font-family: var(--font-mono); color: var(--color-primary);">weave-registry</code>) for air-gapped or VPC deployments.
-            </p>
-          </div>
-
-          <div class="glass-card">
-            <div style="font-size: 2rem; margin-bottom: var(--space-4);">📋</div>
-            <h3 style="font-size: 1.25rem; margin-bottom: var(--space-2);">Policy Lint</h3>
-            <p style="color: var(--color-text-muted); font-size: 0.95rem; line-height: 1.6;">
-              <code style="font-family: var(--font-mono); color: var(--color-primary);">weave policy lint</code> enforces declarative architectural boundary rules from <code style="font-family: var(--font-mono); color: var(--color-primary);">.weave/policy.yaml</code> in CI (feature: policy-lint).
-            </p>
-          </div>
-
-          <div class="glass-card">
-            <div style="font-size: 2rem; margin-bottom: var(--space-4);">🛠️</div>
-            <h3 style="font-size: 1.25rem; margin-bottom: var(--space-2);">Zero-LLM Core</h3>
-            <p style="color: var(--color-text-muted); font-size: 0.95rem; line-height: 1.6;">
-              Graph generation, parsing, persistence, and queries all run deterministically through Tree-sitter. No API keys, no telemetry, and no network calls in the default build.
-            </p>
-          </div>
-        </div>
-
-        <!-- Self-Hosted Callout Banner -->
-        <div class="glass-card" style="margin-top: var(--space-8); padding: var(--space-6) var(--space-8); border-color: rgba(168, 85, 247, 0.4); background: linear-gradient(135deg, rgba(168, 85, 247, 0.08) 0%, rgba(0, 240, 255, 0.04) 100%); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4);">
-          <div style="max-width: 680px;">
-            <div style="display: flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-2);">
-              <span class="badge badge-purple">Self-Hosted Tier</span>
-              <span class="badge badge-cyan">Custom Build</span>
-            </div>
-            <h3 style="font-size: 1.35rem; font-weight: 700; margin-bottom: var(--space-1); color: var(--color-text-main);">
-              Deploying in a VPC, monorepo, or air-gapped cluster?
-            </h3>
-            <p style="color: var(--color-text-muted); font-size: 0.95rem; line-height: 1.6; margin: 0;">
-              Build with <code style="font-family: var(--font-mono); color: var(--color-primary);">--features custom</code> for query-layer RBAC, SCIM 2.0 provisioning compatible with Okta, Azure AD, and other standard identity providers, a centralized snapshot registry (<code style="font-family: var(--font-mono); color: var(--color-primary);">weave-registry</code>), JSON trace import, and CI policy enforcement.
-            </p>
-          </div>
-          <div>
-            <a href="self-hosted.html" class="btn btn-primary" style="white-space: nowrap;">
-              Self-Hosted Guide &rarr;
-            </a>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- Code Installation Snippet -->
-    <section class="section" style="background: rgba(13, 17, 23, 0.5); border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border);">
+    <!-- 3-Step Quickstart -->
+    <section id="quick-start" class="section">
       <div class="container">
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: var(--space-6);">
           <div>
-            <h2 style="font-size: 1.85rem; font-weight: 700; margin-bottom: 0.25rem;">Install in Seconds</h2>
-            <p style="color: var(--color-text-muted);">Available across all major package ecosystems.</p>
+            <span class="badge badge-purple" style="margin-bottom: var(--space-2);">3-Step Setup</span>
+            <h2 style="font-size: 1.95rem; font-weight: 800; margin-bottom: 0.25rem;">Install <code>v1.0.1</code> &amp; Connect Your Agent in 60 Seconds</h2>
+            <p style="color: var(--text-secondary); margin: 0;">Prebuilt signed archives for Linux, macOS, and Windows—zero runtime dependencies.</p>
           </div>
-          <a href="getting-started.html" class="btn btn-secondary">View All Platforms →</a>
+          <a href="getting-started.html" class="btn btn-secondary">All Targets &amp; SHA256 Verification →</a>
         </div>
 
         <div class="code-tabs-wrapper">
           <div class="code-tabs-header">
             <div class="code-tabs-nav">
-              <button class="tab-btn active" data-target="inst-source">Source</button>
-              <button class="tab-btn" data-target="inst-brew">Homebrew (soon)</button>
-              <button class="tab-btn" data-target="inst-cargo">Cargo (soon)</button>
-              <button class="tab-btn" data-target="inst-npx">npm / npx (soon)</button>
-              <button class="tab-btn" data-target="inst-pypi">pip / uv (soon)</button>
+              <button class="tab-btn active" data-target="inst-macos">macOS (Apple Silicon)</button>
+              <button class="tab-btn" data-target="inst-linux">Linux (x86_64 GNU)</button>
+              <button class="tab-btn" data-target="inst-cargo">Cargo (from Git)</button>
+              <button class="tab-btn" data-target="inst-mcp">.mcp.json (Claude / Cursor / Codex)</button>
             </div>
-            <button class="copy-btn">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            <button class="copy-btn" aria-label="Copy snippet">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
               <span>Copy</span>
             </button>
           </div>
-          <pre id="inst-source" class="code-pane active"><code>cargo install --git https://github.com/ragubaran/weave-graph.git weave-graph-cli --features team
+          <pre id="inst-macos" class="code-pane active"><code># 1. Install weave v1.0.1 (Apple Silicon macOS)
+mkdir -p ~/.local/bin
+curl -fsSL https://github.com/ragubaran/weave-graph/releases/download/v1.0.1/weave-v1.0.1-aarch64-apple-darwin.tar.gz \
+  | tar -xz -C ~/.local/bin weave
 
-# Or clone and build directly
-git clone https://github.com/ragubaran/weave-graph.git && cd weave-graph
-cargo build --release -p weave-graph-cli --features team</code></pre>
-          <pre id="inst-brew" class="code-pane"><code># Not published yet. Build from source until a release ships.</code></pre>
-          <pre id="inst-cargo" class="code-pane"><code># weave-graph-cli is not on crates.io yet.
-# Use "cargo install --git ..." under Source.</code></pre>
-          <pre id="inst-npx" class="code-pane"><code># Not published yet. No npm package exists today.</code></pre>
-          <pre id="inst-pypi" class="code-pane"><code># A future wheel will contain the Python bindings only,
-# not the weave CLI.</code></pre>
+# 2. Initialize &amp; index your repository (auto-creates .mcp.json + .gitignore rules)
+cd your-repo
+weave init --mode single
+weave index
+
+# 3. Query callers or PR blast radius
+weave query "callers(AuthService.verify)"
+weave blast --base main</code></pre>
+          <pre id="inst-linux" class="code-pane"><code># 1. Install weave v1.0.1 (Linux x86_64 GNU; use -musl for static binary)
+mkdir -p ~/.local/bin
+curl -fsSL https://github.com/ragubaran/weave-graph/releases/download/v1.0.1/weave-v1.0.1-x86_64-unknown-linux-gnu.tar.gz \
+  | tar -xz -C ~/.local/bin weave
+
+# 2. Initialize &amp; index your repository
+cd your-repo
+weave init --mode single
+weave index</code></pre>
+          <pre id="inst-cargo" class="code-pane"><code># Standard tier (docs, federation, fts, vector)
+cargo install --git https://github.com/ragubaran/weave-graph.git weave-graph-cli --features team
+
+# Self-Hosted / Custom tier (+ rbac, policy-lint, pr-review, hub, otel, provenance)
+cargo install --git https://github.com/ragubaran/weave-graph.git weave-graph-cli --features custom</code></pre>
+          <pre id="inst-mcp" class="code-pane"><code>{
+  "mcpServers": {
+    "weave": {
+      "command": "weave",
+      "args": ["serve", "--mcp"]
+    }
+  }
+}</code></pre>
         </div>
-        <p style="color: var(--color-text-muted); font-size: 0.85rem; margin-top: 0.75rem;">Building from source is the primary install path today. Homebrew, crates.io, npm, and binary releases are scheduled for the <strong>v1.0.1 maturity release target on 10 October 2026</strong>. <a href="getting-started.html#installation" style="color: var(--color-primary);">See pre-release testing steps →</a></p>
+        <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.75rem;">
+          All 12 cross-platform binary archives (<code>weave</code> and <code>weave-custom</code>) plus <code>SHA256SUMS.txt</code> are published at <a href="https://github.com/ragubaran/weave-graph/releases/tag/v1.0.1" target="_blank" rel="noopener noreferrer">GitHub Release v1.0.1</a>.
+        </p>
       </div>
     </section>
 
-    <!-- Bottom CTA -->
-    <section class="section" style="text-align: center; padding: var(--space-16) 0;">
+    <!-- Enterprise / Polyglot Monorepo Consulting CTA -->
+    <section class="section" style="padding-top: var(--space-4);">
       <div class="container">
-        <h2 style="font-size: 2.5rem; font-weight: 800; margin-bottom: var(--space-4);">Supercharge your agentic workflow</h2>
-        <p style="color: var(--color-text-muted); font-size: 1.15rem; max-width: 600px; margin: 0 auto var(--space-8);">
-          Deploy Weave Graph into your local environment and connect Claude Code or Cursor in under 60 seconds.
-        </p>
-        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
-          <a href="getting-started.html" class="btn btn-primary btn-lg">Get Started Now</a>
-          <a href="https://github.com/ragubaran/weave-graph" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-lg">Star on GitHub ⭐</a>
+        <div class="enterprise-cta">
+          <div style="max-width: 720px;">
+            <div style="display: flex; gap: var(--space-2); margin-bottom: var(--space-3); flex-wrap: wrap;">
+              <span class="badge badge-purple">Enterprise &amp; Regulated Teams</span>
+              <span class="badge badge-cyan">Air-Gapped weave-custom</span>
+            </div>
+            <h2 style="font-size: 1.75rem;">Using weave-graph in an Enterprise or Polyglot Monorepo?</h2>
+            <p style="color: var(--text-secondary); margin: 0; font-size: 0.98rem;">
+              Compliance bans cloud code indexers, or multi-service Rust, Go, Java, Kotlin, Scala, TypeScript, Python, and C/C++ repositories break when AI refactors shared APIs? Reach out directly for air-gapped <code>weave-custom</code> deployment, custom Tree-sitter / <code>.weave/policy.yaml</code> architecture rules, or deterministic CI <code>pr-review</code> setup.
+            </p>
+          </div>
+          <div class="enterprise-cta-actions">
+            <a href="mailto:ragubaran@forknfind.com?subject=Weave%20Graph%20Enterprise%20%26%20Polyglot%20Monorepo%20Inquiry" class="btn btn-primary btn-lg">Email ragubaran@forknfind.com</a>
+            <a href="self-hosted.html" class="btn btn-secondary btn-lg">Self-Hosted Docs →</a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Footer -->
   <footer class="footer">
     <div class="container footer-inner">
       <div class="footer-brand">
         <a href="index.html" class="brand">
-          <svg class="brand-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <svg class="brand-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <circle cx="16" cy="16" r="14" stroke="url(#footer-grad)" stroke-width="2.5" />
-            <circle cx="9" cy="16" r="3" fill="#00f0ff" />
-            <circle cx="23" cy="10" r="3" fill="#a855f7" />
-            <path d="M9 16L23 10" stroke="rgba(255,255,255,0.7)" stroke-width="1.5" />
+            <circle cx="9" cy="16" r="3" fill="#e86f3a" />
+            <circle cx="23" cy="10" r="3" fill="#2dd4bf" />
+            <path d="M9 16L23 10" stroke="rgba(255,255,255,0.75)" stroke-width="1.5" />
             <defs>
               <linearGradient id="footer-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#00f0ff" />
-                <stop offset="1" stop-color="#a855f7" />
+                <stop stop-color="#e86f3a" />
+                <stop offset="1" stop-color="#2dd4bf" />
               </linearGradient>
             </defs>
           </svg>
           <span>weave-graph</span>
         </a>
         <p class="footer-tagline">
-          The memory-safe, ultra-lightweight code intelligence engine for AI agents. Built with pure Rust 2024 and deterministic AST graphs.
+          Deterministic, 100% offline code-intelligence &amp; PR risk governance engine built in pure Rust 2024 with Tree-sitter, SQLite, and 32-bit CSR graphs.
         </p>
       </div>
 
@@ -468,29 +458,28 @@ cargo build --release -p weave-graph-cli --features team</code></pre>
           <div class="footer-col-title">Documentation</div>
           <ul class="footer-links">
             <li><a href="getting-started.html">Getting Started</a></li>
-            <li><a href="self-hosted.html">Self-Hosted</a></li>
+            <li><a href="self-hosted.html">Self-Hosted (weave-custom)</a></li>
             <li><a href="visualisation.html">Visualisation</a></li>
-            <li><a href="comparison.html">Market Comparison</a></li>
-            <li><a href="performance.html">Performance</a></li>
-            <li><a href="getting-started.html#mcp-setup">Claude & Cursor MCP</a></li>
-            <li><a href="self-hosted.html#slm">Local SLM (Experimental)</a></li>
-            <li><a href="roadmap.html">Interactive Roadmap</a></li>
+            <li><a href="comparison.html">Tool Comparison</a></li>
+            <li><a href="performance.html">v1.0.1 Benchmarks</a></li>
+            <li><a href="roadmap.html">Roadmap (Phases 1–17)</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
           <div class="footer-col-title">Releases</div>
           <ul class="footer-links">
-            <li><a href="release-notes.html">Release Notes</a></li>
-            <li><a href="release-notes.html#v1.0.1">v1.0.1 Release Target (10 Oct)</a></li>
-            <li><a href="release-notes.html#v1.0.0">v1.0.0 Archive</a></li>
-            <li><a href="https://github.com/ragubaran/weave-graph/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a></li>
+            <li><a href="release-notes.html">Release Notes (v1.0.1)</a></li>
+            <li><a href="https://github.com/ragubaran/weave-graph/releases/tag/v1.0.1" target="_blank" rel="noopener noreferrer">Download v1.0.1 Binaries</a></li>
+            <li><a href="https://github.com/ragubaran/weave-graph/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">v1.0.0 Archive</a></li>
+            <li><a href="sitemap.xml">Sitemap</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <div class="footer-col-title">Community</div>
+          <div class="footer-col-title">Contact &amp; Community</div>
           <ul class="footer-links">
+            <li><a href="mailto:ragubaran@forknfind.com">ragubaran@forknfind.com</a></li>
             <li><a href="https://github.com/ragubaran/weave-graph" target="_blank" rel="noopener noreferrer">GitHub Repository</a></li>
             <li><a href="https://github.com/ragubaran/weave-graph/issues" target="_blank" rel="noopener noreferrer">Issue Tracker</a></li>
             <li><a href="https://github.com/ragubaran/weave-graph/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a></li>
@@ -499,14 +488,14 @@ cargo build --release -p weave-graph-cli --features team</code></pre>
       </div>
     </div>
     <div class="container footer-bottom">
-      <div>© 2026 Weave Graph Contributors. Pure Rust Deterministic Engine.</div>
-      <div>Zero Telemetry • Zero network calls in the default build</div>
+      <div>© 2026 Weave Graph Contributors. Contact: <a href="mailto:ragubaran@forknfind.com">ragubaran@forknfind.com</a></div>
+      <div>100% Offline Core • Zero Cloud Leaks • Pure Rust 2024</div>
     </div>
   </footer>
 
-  <script src="/assets/js/main.js?v=1.0.7"></script>
-  <script src="/assets/js/tabs.js?v=1.0.7"></script>
-  <script src="/assets/js/copy.js?v=1.0.7"></script>
-  <script src="/assets/js/playground.js?v=1.0.7"></script>
+  <script src="/assets/js/main.js?v=1.1.0" defer></script>
+  <script src="/assets/js/tabs.js?v=1.1.0" defer></script>
+  <script src="/assets/js/copy.js?v=1.1.0" defer></script>
+  <script src="/assets/js/playground.js?v=1.1.0" defer></script>
 </body>
 </html>

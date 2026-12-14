@@ -7,7 +7,7 @@
   background: var(--color-surface);
   border: 1px solid var(--color-border-glow);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-xl), 0 0 30px rgba(0, 240, 255, 0.08);
+  box-shadow: var(--shadow-xl), 0 0 30px rgba(232, 111, 58, 0.08);
   overflow: hidden;
   font-family: var(--font-mono);
   font-size: 0.9rem;
@@ -17,7 +17,7 @@
 }
 
 .terminal-window:hover {
-  border-color: rgba(0, 240, 255, 0.4);
+  border-color: rgba(232, 111, 58, 0.4);
 }
 
 .terminal-header {
@@ -62,7 +62,16 @@
   color: #e6edf3;
   line-height: 1.6;
   overflow-x: auto;
+  max-width: 100%;
   min-height: 240px;
+}
+
+.terminal-output.playground-output {
+  margin: 0;
+  overflow-x: auto;
+  max-width: 100%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .terminal-line {
@@ -159,8 +168,8 @@
 
 .tab-btn.active {
   color: var(--color-primary);
-  background: rgba(0, 240, 255, 0.1);
-  border-color: rgba(0, 240, 255, 0.3);
+  background: rgba(232, 111, 58, 0.1);
+  border-color: rgba(232, 111, 58, 0.3);
 }
 
 .copy-btn {
@@ -180,7 +189,7 @@
 .copy-btn:hover {
   color: #fff;
   border-color: var(--color-primary);
-  background: rgba(0, 240, 255, 0.1);
+  background: rgba(232, 111, 58, 0.1);
 }
 
 .code-pane {
@@ -216,8 +225,8 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.35rem 1rem;
-  background: rgba(0, 240, 255, 0.08);
-  border: 1px solid rgba(0, 240, 255, 0.25);
+  background: rgba(232, 111, 58, 0.08);
+  border: 1px solid rgba(232, 111, 58, 0.25);
   border-radius: 9999px;
   font-size: 0.85rem;
   font-weight: 500;
@@ -271,7 +280,7 @@
 
 .stat-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(0, 240, 255, 0.35);
+  border-color: rgba(232, 111, 58, 0.35);
 }
 
 .stat-number {
@@ -295,15 +304,16 @@
 }
 
 .stat-badge {
-  position: absolute;
-  top: 0.75rem;
-  right: 0.75rem;
-  font-size: 0.7rem;
-  padding: 0.15rem 0.45rem;
-  border-radius: 4px;
-  background: rgba(168, 85, 247, 0.15);
+  display: inline-block;
+  position: static;
+  margin-bottom: 0.65rem;
+  font-size: 0.72rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(45, 212, 191, 0.14);
   color: var(--color-secondary);
-  border: 1px solid rgba(168, 85, 247, 0.3);
+  border: 1px solid rgba(45, 212, 191, 0.3);
+  font-weight: 600;
 }
 
 /* 4. Comparison Table */
@@ -344,13 +354,13 @@
 
 .compare-table th.highlight-col,
 .compare-table td.highlight-col {
-  background: rgba(0, 240, 255, 0.04);
-  border-left: 1px solid rgba(0, 240, 255, 0.2);
-  border-right: 1px solid rgba(0, 240, 255, 0.2);
+  background: rgba(232, 111, 58, 0.04);
+  border-left: 1px solid rgba(232, 111, 58, 0.2);
+  border-right: 1px solid rgba(232, 111, 58, 0.2);
 }
 
 .compare-table th.highlight-col {
-  background: rgba(0, 240, 255, 0.08);
+  background: rgba(232, 111, 58, 0.08);
   color: var(--color-primary);
   font-weight: 700;
 }
@@ -364,7 +374,7 @@
 }
 
 .compare-table tr:hover td.highlight-col {
-  background-color: rgba(0, 240, 255, 0.07);
+  background-color: rgba(232, 111, 58, 0.07);
 }
 
 .check-yes {
@@ -479,7 +489,7 @@
 }
 
 .timeline-content:hover {
-  border-color: rgba(0, 240, 255, 0.4);
+  border-color: rgba(232, 111, 58, 0.4);
   transform: translateY(-2px);
 }
 
@@ -559,9 +569,9 @@
 }
 
 .playground-btn.active {
-  background: rgba(0, 240, 255, 0.1);
+  background: rgba(232, 111, 58, 0.1);
   color: var(--color-primary);
-  border-color: rgba(0, 240, 255, 0.3);
+  border-color: rgba(232, 111, 58, 0.3);
 }
 
 .playground-view {
@@ -640,7 +650,7 @@
   color: var(--color-text-main);
   padding: 0.75rem 1.25rem;
   border-radius: var(--radius-md);
-  box-shadow: var(--shadow-xl), 0 0 15px rgba(0, 240, 255, 0.2);
+  box-shadow: var(--shadow-xl), 0 0 15px rgba(232, 111, 58, 0.2);
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -662,9 +672,9 @@
    ========================================================================== */
 .visualizer-wrapper {
   background: radial-gradient(circle at 50% 30%, rgba(13, 20, 36, 0.95), hsl(222, 47%, 5%));
-  border: 1px solid rgba(0, 240, 255, 0.25);
+  border: 1px solid rgba(232, 111, 58, 0.25);
   border-radius: var(--radius-xl);
-  box-shadow: 0 0 40px rgba(0, 240, 255, 0.12), var(--shadow-xl);
+  box-shadow: 0 0 40px rgba(232, 111, 58, 0.12), var(--shadow-xl);
   overflow: hidden;
   margin: var(--space-8) 0;
   position: relative;
@@ -703,14 +713,14 @@
 .stage-btn:hover {
   color: #ffffff;
   background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(0, 240, 255, 0.4);
+  border-color: rgba(232, 111, 58, 0.4);
 }
 
 .stage-btn.active {
   color: #030712;
   background: var(--grad-cyan-blue);
   border-color: var(--accent-cyan);
-  box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
+  box-shadow: 0 0 15px rgba(232, 111, 58, 0.4);
 }
 
 .canvas-container {
@@ -741,7 +751,7 @@
 
 .hud-item {
   background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(0, 240, 255, 0.15);
+  border: 1px solid rgba(232, 111, 58, 0.15);
   backdrop-filter: blur(8px);
   padding: 0.35rem 0.75rem;
   border-radius: var(--radius-full);
@@ -755,8 +765,8 @@
 }
 
 .hud-item:hover {
-  background: rgba(0, 240, 255, 0.06);
-  border-color: rgba(0, 240, 255, 0.35);
+  background: rgba(232, 111, 58, 0.06);
+  border-color: rgba(232, 111, 58, 0.35);
 }
 
 .hud-item strong {
@@ -797,7 +807,7 @@
   left: 1rem;
   background: rgba(11, 15, 25, 0.92);
   border: 1px solid var(--accent-cyan);
-  box-shadow: 0 0 20px rgba(0, 240, 255, 0.25);
+  box-shadow: 0 0 20px rgba(232, 111, 58, 0.25);
   border-radius: var(--radius-md);
   padding: 0.75rem 1rem;
   font-family: var(--font-mono);

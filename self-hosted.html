@@ -3,41 +3,70 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Self-Hosted Deployment Guide | Weave Graph</title>
-  <meta name="description" content="Self-hosted deployment guide for Weave Graph: the --features custom build, query-layer RBAC, SCIM 2.0 directory sync, Graph Hub & Registry, OpenTelemetry traces, policy linting, and the experimental local SLM.">
+  <title>Self-Hosted &amp; Air-Gapped Enterprise Code Intelligence | Weave Graph v1.0.1</title>
+  <meta name="description" content="Deploy weave-custom (13.89 MiB) in air-gapped VPCs, polyglot monorepos (Rust, Go, Java, Kotlin, Scala, TypeScript, Python, C/C++), and regulated teams: query-layer RBAC, SCIM 2.0, HMAC snapshot hub, policy lint, OTel spans, and deterministic PR blast-radius gates.">
+  <meta name="keywords" content="air-gapped mcp server, self-hosted code intelligence, enterprise code graph, query-layer rbac, scim 2.0, policy-lint, polyglot monorepo ai, weave-custom">
+  <link rel="canonical" href="https://weave-graph.netlify.app/self-hosted.html">
 
-  <!-- Open Graph -->
-  <meta property="og:title" content="Self-Hosted Deployment Guide - Weave Graph">
-  <meta property="og:description" content="Deploy Weave Graph on self-hosted infrastructure with query-layer RBAC, SCIM directory sync, centralized hub snapshots, OTel tracing, and a CI policy linter.">
+  <!-- Open Graph & Social Cards -->
+  <meta property="og:title" content="Self-Hosted Enterprise Deployment | Weave Graph v1.0.1">
+  <meta property="og:description" content="Air-gapped code graph for regulated engineering teams: 13.89 MiB single binary, query-layer RBAC, SCIM 2.0, Hub provenance signing, policy lint, and risk-scored PR review.">
   <meta property="og:type" content="article">
-  <meta property="og:image" content="/assets/img/favicon.svg">
+  <meta property="og:url" content="https://weave-graph.netlify.app/self-hosted.html">
+  <meta property="og:image" content="https://weave-graph.netlify.app/assets/img/og-card.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Self-Hosted Enterprise Deployment | Weave Graph v1.0.1">
+  <meta name="twitter:description" content="Give Claude Code, Cursor &amp; CI blast-radius awareness inside air-gapped networks without uploading source code.">
+  <meta name="twitter:image" content="https://weave-graph.netlify.app/assets/img/og-card.svg">
 
   <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="/assets/css/variables.css?v=1.0.7">
-  <link rel="stylesheet" href="/assets/css/animations.css?v=1.0.7">
-  <link rel="stylesheet" href="/assets/css/main.css?v=1.0.7">
-  <link rel="stylesheet" href="/assets/css/components.css?v=1.0.7">
+  <link rel="stylesheet" href="/assets/css/variables.css?v=1.1.0">
+  <link rel="stylesheet" href="/assets/css/animations.css?v=1.1.0">
+  <link rel="stylesheet" href="/assets/css/main.css?v=1.1.0">
+  <link rel="stylesheet" href="/assets/css/components.css?v=1.1.0">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Self-Hosted & Air-Gapped Enterprise Code Intelligence | Weave Graph v1.0.1",
+        "url": "https://weave-graph.netlify.app/self-hosted.html",
+        "description": "Air-gapped deployment guide for weave-custom: RBAC, SCIM 2.0, Graph Hub Registry, OTel spans, Policy Lint, Hygiene, and PR Review."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Overview", "item": "https://weave-graph.netlify.app/" },
+          { "@type": "ListItem", "position": 2, "name": "Self-Hosted", "item": "https://weave-graph.netlify.app/self-hosted.html" }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
 
   <!-- Navigation Header -->
   <header class="navbar">
     <div class="container navbar-inner">
       <a href="index.html" class="brand">
-        <svg class="brand-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg class="brand-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <circle cx="16" cy="16" r="14" stroke="url(#logo-grad)" stroke-width="2.5" />
-          <circle cx="9" cy="16" r="3" fill="#00f0ff" />
-          <circle cx="23" cy="10" r="3" fill="#a855f7" />
-          <circle cx="21" cy="22" r="3" fill="#00f0ff" />
-          <path d="M9 16L23 10M9 16L21 22M23 10L21 22" stroke="rgba(255,255,255,0.7)" stroke-width="1.5" />
+          <circle cx="9" cy="16" r="3" fill="#e86f3a" />
+          <circle cx="23" cy="10" r="3" fill="#2dd4bf" />
+          <circle cx="21" cy="22" r="3" fill="#e86f3a" />
+          <path d="M9 16L23 10M9 16L21 22M23 10L21 22" stroke="rgba(255,255,255,0.72)" stroke-width="1.5" />
           <defs>
             <linearGradient id="logo-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#00f0ff" />
-              <stop offset="1" stop-color="#a855f7" />
+              <stop stop-color="#e86f3a" />
+              <stop offset="1" stop-color="#2dd4bf" />
             </linearGradient>
           </defs>
         </svg>
@@ -45,10 +74,10 @@
         <span class="badge badge-cyan brand-badge">v1.0.1</span>
       </a>
 
-      <nav class="nav-links">
+      <nav class="nav-links" aria-label="Primary navigation">
         <a href="index.html">Overview</a>
         <a href="getting-started.html">Getting Started</a>
-        <a href="self-hosted.html" class="active">Self-Hosted</a>
+        <a href="self-hosted.html" class="active" aria-current="page">Self-Hosted</a>
         <a href="visualisation.html">Visualisation</a>
         <a href="comparison.html">Comparison</a>
         <a href="performance.html">Performance</a>
@@ -57,535 +86,269 @@
       </nav>
 
       <div class="nav-actions">
-        <a href="https://github.com/ragubaran/weave-graph" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding: 0.5rem 0.85rem;" title="GitHub Repository">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        <a href="https://github.com/ragubaran/weave-graph" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding: 0.5rem 0.85rem;" title="GitHub Repository" aria-label="GitHub Repository">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
         </a>
-        <a href="getting-started.html" class="btn btn-primary">Install CLI</a>
-        <button class="mobile-menu-toggle" aria-label="Toggle Navigation">☰</button>
+        <a href="mailto:ragubaran@forknfind.com?subject=weave-custom%20Enterprise%20Deployment" class="btn btn-primary">Contact Team</a>
+        <button class="mobile-menu-toggle" aria-label="Toggle Navigation" aria-expanded="false">&#9776;</button>
       </div>
     </div>
   </header>
 
-  <!-- Hero Header -->
-  <section class="page-hero">
-    <div class="container text-center">
-      <span class="badge badge-purple" style="margin-bottom: var(--space-2);">Self-Hosted</span>
-      <h1 class="hero-title" style="font-size: 3rem; margin-top: var(--space-2);">
-        Self-Hosted <span class="gradient-text">Deployment</span>
-      </h1>
-      <p style="color: var(--color-text-muted); font-size: 1.15rem; max-width: 780px; margin: var(--space-4) auto 0; line-height: 1.7;">
-        Run Weave Graph in air-gapped environments and private VPC clusters.
-        Zero outbound cloud egress in the default build, query-layer RBAC, SCIM 2.0 directory sync, a centralized snapshot registry, OpenTelemetry tracing, and CI boundary policy enforcement.
-      </p>
+  <main id="main-content" class="section">
+    <div class="container" style="max-width: 1020px;">
 
-      <!-- Jump Anchors -->
-      <div style="display: flex; gap: var(--space-2); justify-content: center; flex-wrap: wrap; margin-top: var(--space-6);">
-        <a href="#custom-mode" class="btn btn-secondary btn-sm">Feature Bundle</a>
-        <a href="#rbac" class="btn btn-secondary btn-sm">Query RBAC & SCIM</a>
-        <a href="#hub" class="btn btn-secondary btn-sm">Graph Hub Registry</a>
-        <a href="#otel" class="btn btn-secondary btn-sm">OpenTelemetry Spans</a>
-        <a href="#policy-lint" class="btn btn-secondary btn-sm">Policy Linter</a>
-        <a href="#slm" class="btn btn-secondary btn-sm">Local SLM Engine</a>
-        <a href="#federation" class="btn btn-secondary btn-sm">Schema Federation</a>
-        <a href="#storage" class="btn btn-secondary btn-sm">Shared Storage</a>
-        <a href="#pr-review" class="btn btn-secondary btn-sm">PR Review &amp; Pipeline</a>
-      </div>
-    </div>
-  </section>
+      <!-- Hero -->
+      <div class="text-center" style="margin-bottom: var(--space-10);">
+        <span class="badge badge-purple" style="margin-bottom: var(--space-2);">Enterprise &amp; Air-Gapped &middot; weave-custom</span>
+        <h1 style="font-size: 3rem; font-weight: 800; letter-spacing: -0.02em; margin-top: var(--space-2);">
+          Self-Hosted <span class="gradient-text">Deployment</span>
+        </h1>
+        <p style="color: var(--color-text-muted); font-size: 1.15rem; max-width: 780px; margin: var(--space-4) auto 0; line-height: 1.7;">
+          Built for regulated financial, healthcare, government, and large polyglot monorepo teams (Rust, Go, Java, Kotlin, Scala, TypeScript, Python, C/C++) that want Claude Code &amp; Cursor productivity inside strict air-gapped perimeters &mdash; zero cloud indexing uploads, query-layer RBAC, SCIM 2.0, HMAC snapshot registry, policy lint, and deterministic PR blast-radius review.
+        </p>
 
-  <!-- Main Content Container -->
-  <main class="container" style="padding-bottom: var(--space-16); max-width: 1040px;">
-
-    <!-- SECTION 1: SELF-HOSTED FEATURE BUNDLE (a build tier, not a weave init mode) -->
-    <section id="custom-mode" class="glass-card" style="margin-bottom: var(--space-8); padding: var(--space-8);">
-      <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4); margin-bottom: var(--space-4);">
-        <div>
-          <span class="badge badge-cyan" style="margin-bottom: var(--space-2);">Packaging Tier</span>
-          <h2 style="font-size: 1.85rem; font-weight: 700; margin: 0;">1. Self-Hosted Feature Bundle</h2>
-        </div>
-        <span class="badge badge-purple" style="font-family: var(--font-mono);">--features custom</span>
-      </div>
-
-      <p style="color: var(--color-text-muted); line-height: 1.6; margin-bottom: var(--space-4);">
-        <code style="color: var(--color-primary);">custom</code> is a Cargo feature flag, not a separate product: it bundles <code style="color: var(--color-primary);">team</code>, <code style="color: var(--color-primary);">hub</code>, <code style="color: var(--color-primary);">hub-provenance</code>, <code style="color: var(--color-primary);">provenance</code>, <code style="color: var(--color-primary);">rbac</code>, <code style="color: var(--color-primary);">otel</code>, <code style="color: var(--color-primary);">policy-lint</code> (which pulls in <code style="color: var(--color-primary);">fts</code> and <code style="color: var(--color-primary);">vector</code> transitively), and <code style="color: var(--color-primary);">pr-review</code> into one binary for private VPCs, compliance deployments, and multi-repo workspaces that need centralized Hub sync, query-layer RBAC, SCIM directory sync, architectural policy enforcement, and risk-scored PR review. It does <strong>not</strong> include <code style="color: var(--color-primary);">notes</code>, <code style="color: var(--color-primary);">watch</code>, <code style="color: var(--color-primary);">viz</code>, or the experimental <code style="color: var(--color-primary);">slm</code> feature &mdash; those need an explicit build, e.g. <code style="color: var(--color-primary);">--features custom,notes,watch,viz</code>.
-      </p>
-
-      <div class="grid grid-3" style="gap: var(--space-4); margin-bottom: var(--space-6);">
-        <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-4);">
-          <div style="font-weight: 600; color: var(--color-primary); margin-bottom: var(--space-1);">Feature Bundle</div>
-          <div style="font-size: 0.85rem; color: var(--color-text-muted);">Bundles <code style="color: var(--color-primary);">team</code>, <code style="color: var(--color-primary);">hub</code>, <code style="color: var(--color-primary);">hub-provenance</code>, <code style="color: var(--color-primary);">rbac</code>, <code style="color: var(--color-primary);">otel</code>, and <code style="color: var(--color-primary);">policy-lint</code>.</div>
-        </div>
-        <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-4);">
-          <div style="font-weight: 600; color: var(--color-success); margin-bottom: var(--space-1);">Zero Network Calls</div>
-          <div style="font-size: 0.85rem; color: var(--color-text-muted);">Parsing, queries, and RBAC guards all run locally in the default build; nothing here calls out to a third-party cloud service.</div>
-        </div>
-        <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-4);">
-          <div style="font-weight: 600; color: #f59e0b; margin-bottom: var(--space-1);">Feature Isolation</div>
-          <div style="font-size: 0.85rem; color: var(--color-text-muted);">Optional features are gated behind conditional compilation, so a build without them doesn't link or run that code.</div>
+        <div style="display: flex; gap: var(--space-2); justify-content: center; flex-wrap: wrap; margin-top: var(--space-6);">
+          <a href="#custom-mode" class="btn btn-secondary">Custom Bundle</a>
+          <a href="#rbac" class="btn btn-secondary">Query RBAC &amp; SCIM</a>
+          <a href="#hub" class="btn btn-secondary">Graph Hub Registry</a>
+          <a href="#otel" class="btn btn-secondary">OTel Spans</a>
+          <a href="#policy-lint" class="btn btn-secondary">Policy Linter</a>
+          <a href="#pr-review" class="btn btn-secondary">PR Review &amp; Hooks</a>
+          <a href="#slm" class="btn btn-secondary">Local SLM</a>
+          <a href="#storage" class="btn btn-secondary">Storage Vaults</a>
         </div>
       </div>
 
-      <h3 style="font-size: 1.15rem; font-weight: 600; margin-bottom: var(--space-3); color: var(--color-text-main);">Building the Self-Hosted Binary</h3>
-      <div class="code-block" style="margin-bottom: var(--space-4);">
-        <pre><code class="language-bash"># Build from source with the self-hosted feature bundle
-cargo install --git https://github.com/ragubaran/weave-graph.git weave-graph-cli --features custom
-
-# Initialize a repository
-weave init --mode single
-
-# Print graph status
-weave status</code></pre>
-      </div>
-
-      <div style="background: rgba(0, 240, 255, 0.04); border-left: 3px solid var(--color-primary); padding: var(--space-3) var(--space-4); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; font-size: 0.9rem; color: var(--color-text-muted);">
-        <strong>Binary size:</strong> a core-only build (<code style="color: var(--color-primary);">--no-default-features</code>, 8 languages) is 9.67&nbsp;MiB; <code style="color: var(--color-primary);">--features custom --no-default-features</code> is 10.25&nbsp;MiB. The default build (<code style="color: var(--color-primary);">lang-extended</code> on, 29 languages, no self-hosted features) is 41.16&nbsp;MiB &mdash; there is no separately published size for <code style="color: var(--color-primary);">custom</code> with <code style="color: var(--color-primary);">lang-extended</code> left on, but expect it close to that 41&nbsp;MiB figure since the language grammars dominate the delta. GitHub Release binaries: planned for v1.0.1 (target date: 10 October 2026); today building from source is supported with pre-release verification available.
-      </div>
-    </section>
-
-    <!-- SECTION 2: QUERY-LAYER RBAC & SCIM -->
-    <section id="rbac" class="glass-card" style="margin-bottom: var(--space-8); padding: var(--space-8);">
-      <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4); margin-bottom: var(--space-4);">
-        <div>
-          <span class="badge badge-purple" style="margin-bottom: var(--space-2);">Access Control</span>
-          <h2 style="font-size: 1.85rem; font-weight: 700; margin: 0;">2. Query-Layer RBAC & SCIM 2.0 Directory Sync</h2>
+      <!-- SECTION 1: SELF-HOSTED FEATURE BUNDLE -->
+      <section id="custom-mode" class="glass-card" style="margin-bottom: var(--space-8); padding: var(--space-8);">
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4); margin-bottom: var(--space-4);">
+          <div>
+            <span class="badge badge-cyan" style="margin-bottom: var(--space-2);">Pre-Built Release Variant</span>
+            <h2 style="font-size: 1.85rem; font-weight: 700; margin: 0;">1. <code style="color: var(--color-primary);">weave-custom</code> Binary &amp; Feature Bundle</h2>
+          </div>
+          <span class="badge badge-purple" style="font-family: var(--font-mono);">13.89 MiB Linux (--features custom)</span>
         </div>
-        <span class="badge badge-cyan" style="font-family: var(--font-mono);">feature: rbac</span>
-      </div>
 
-      <div style="background: rgba(0, 240, 255, 0.06); border: 1px solid rgba(0, 240, 255, 0.25); border-radius: var(--radius-md); padding: var(--space-4); margin-bottom: var(--space-6);">
-        <strong style="color: var(--color-primary);">One shared guard, not export-only filtering:</strong>
-        <span style="color: var(--color-text-muted); font-size: 0.9rem;">
-          Masking is enforced once, at the query layer. When a masked subject queries the graph, internal nodes and edges are filtered at traversal time &mdash; not stripped after the fact. CLI <code style="font-family: var(--font-mono); color: var(--color-primary);">query</code>/<code style="font-family: var(--font-mono); color: var(--color-primary);">report</code>/<code style="font-family: var(--font-mono); color: var(--color-primary);">export</code>, and the MCP server, all route through the same guard, so none of them can drift from the others.
-        </span>
-      </div>
+        <p style="color: var(--color-text-muted); line-height: 1.65; margin-bottom: var(--space-4);">
+          <code style="color: var(--color-primary);">weave-custom</code> is published directly in <a href="https://github.com/ragubaran/weave-graph/releases/tag/v1.0.1" target="_blank" rel="noopener noreferrer" style="color: var(--color-primary); text-decoration: underline;">GitHub Release v1.0.1</a> across all 6 Linux, macOS, and Windows targets alongside <code style="color: var(--color-primary);">SHA256SUMS.txt</code>. It bundles <code style="color: var(--color-primary);">team</code> (<code style="color: var(--color-primary);">docs</code>, <code style="color: var(--color-primary);">federation</code>, <code style="color: var(--color-primary);">fts</code>, <code style="color: var(--color-primary);">vector</code>) plus <code style="color: var(--color-primary);">hub</code>, <code style="color: var(--color-primary);">hub-provenance</code>, <code style="color: var(--color-primary);">provenance</code>, <code style="color: var(--color-primary);">rbac</code>, <code style="color: var(--color-primary);">otel</code>, <code style="color: var(--color-primary);">policy-lint</code>, and <code style="color: var(--color-primary);">pr-review</code>. Add <code style="color: var(--color-primary);">--features hygiene</code> (+28.19 KiB &rarr; 13.92 MiB) for offline AST + SimHash AI-slop &amp; duplication detection.
+        </p>
 
-      <h3 style="font-size: 1.15rem; font-weight: 600; margin-bottom: var(--space-3); color: var(--color-text-main);">1. User & Role Configuration (<code style="font-family: var(--font-mono); font-size: 1rem;">.weave/config.toml</code>)</h3>
-      <p style="color: var(--color-text-muted); font-size: 0.95rem; margin-bottom: var(--space-3);">
-        Map identities to role names directly in configuration. Only the <code style="color: var(--color-primary);">internal</code> role bypasses masking; every other role name (yours to define) gets the same masked view &mdash; public/exported symbols only. <code style="color: var(--color-primary);">path_scope</code> narrows an <code style="color: var(--color-primary);">internal</code> identity's bypass to specific path prefixes instead of the whole graph:
-      </p>
-      <div class="code-block" style="margin-bottom: var(--space-4);">
-        <pre><code class="language-toml">[rbac]
-require_identity = true   # weave serve --mcp refuses to start without --as
+        <div class="code-block" style="margin-bottom: var(--space-4);">
+          <pre><code># Option A: Download pre-built weave-custom v1.0.1 archive
+TARGET="x86_64-unknown-linux-musl"
+BASE="https://github.com/ragubaran/weave-graph/releases/download/v1.0.1"
+curl -fLO "$BASE/weave-custom-v1.0.1-${TARGET}.tar.gz"
+curl -fLO "$BASE/SHA256SUMS.txt"
+grep "weave-custom-v1.0.1-${TARGET}.tar.gz" SHA256SUMS.txt | shasum -a 256 -c -
+
+# Option B: Build from source with optional hygiene scorer
+cargo install --git https://github.com/ragubaran/weave-graph.git --tag v1.0.1 weave-graph-cli --features custom,hygiene</code></pre>
+        </div>
+
+        <div style="background: rgba(45, 212, 191, 0.06); border-left: 3px solid var(--accent-teal); padding: var(--space-3) var(--space-4); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; font-size: 0.9rem; color: var(--color-text-muted);">
+          <strong>Verified sizes on Linux x86_64:</strong> <code style="color: var(--color-primary);">weave-custom</code> = <strong>13.89 MiB</strong> (14,566,984 B) &middot; <code style="color: var(--color-primary);">custom,hygiene</code> = <strong>13.92 MiB</strong> (+28.19 KiB). Measured on <code style="color: var(--color-primary);">kubernetes/kubernetes</code> in <strong>2m00.56s</strong> (267.0 MiB RSS, 399.2 MiB DB) and <code style="color: var(--color-primary);">torvalds/linux</code> into a <strong>1.31 GiB</strong> DB (2.27x smaller after contentless-delete FTS5).
+        </div>
+      </section>
+
+      <!-- SECTION 2: QUERY-LAYER RBAC & SCIM -->
+      <section id="rbac" class="glass-card" style="margin-bottom: var(--space-8); padding: var(--space-8);">
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4); margin-bottom: var(--space-4);">
+          <div>
+            <span class="badge badge-purple" style="margin-bottom: var(--space-2);">Core Invariant 7</span>
+            <h2 style="font-size: 1.85rem; font-weight: 700; margin: 0;">2. Query-Layer RBAC &amp; SCIM 2.0 Directory Sync</h2>
+          </div>
+          <span class="badge badge-cyan" style="font-family: var(--font-mono);">feature: rbac</span>
+        </div>
+
+        <p style="color: var(--color-text-muted); line-height: 1.65; margin-bottom: var(--space-4);">
+          Masking lives inside the storage and traversal boundary &mdash; never export-only &mdash; so CLI <code style="color: var(--color-primary);">query</code>, <code style="color: var(--color-primary);">report</code>, <code style="color: var(--color-primary);">export</code>, <code style="color: var(--color-primary);">pr-review</code>, and MCP tools share one guard. Non-<code style="color: var(--color-primary);">internal</code> callers see only public symbols; <code style="color: var(--color-primary);">path_scope</code> narrows an <code style="color: var(--color-primary);">internal</code> role to approved prefixes.
+        </p>
+
+        <div class="code-block" style="margin-bottom: var(--space-4);">
+          <pre><code># .weave/config.toml
+[rbac]
+require_identity = true
 
 [rbac.users]
 alice = ["internal"]
-bob = ["engineer"]
 contractor_vendor = ["contractor"]
-ci_auditor = ["auditor"]
-release_bot = ["allow-drift"]
 
 [rbac.users.hub_oncall]
 roles = ["internal"]
-path_scope = ["crates/weave-graph-hub"]</code></pre>
-      </div>
+path_scope = ["crates/weave-graph-hub"]
 
-      <h3 style="font-size: 1.15rem; font-weight: 600; margin-bottom: var(--space-3); color: var(--color-text-main);">2. Executing Queries with Subject Identity</h3>
-      <div class="code-block" style="margin-bottom: var(--space-4);">
-        <pre><code class="language-bash"># Internal role: returns complete call graph
-weave query "callers(AuthService.validateSecret)" --as alice
-
-# Contractor role: internal helpers and sensitive AST nodes are automatically masked
-weave query "callers(AuthService.validateSecret)" --as contractor_vendor
-
-# Run MCP server bound to a specific identity context
-weave serve --mcp --as contractor_vendor</code></pre>
-      </div>
-
-      <h3 style="font-size: 1.15rem; font-weight: 600; margin-bottom: var(--space-3); color: var(--color-text-main);">3. SCIM 2.0 Identity Directory Server (<code style="font-family: var(--font-mono); font-size: 1rem;">weave rbac serve-scim</code>)</h3>
-      <p style="color: var(--color-text-muted); font-size: 0.95rem; margin-bottom: var(--space-3);">
-        A generic SCIM 2.0 endpoint &mdash; any IdP that speaks the protocol can push provisioning events to it (Okta, Microsoft Entra / Azure AD, and Google Workspace payload shapes are all accepted; there's no vendor-specific integration). Loopback-only, no outbound network requests. Provisioning events land in <code style="color: var(--color-primary); font-family: var(--font-mono);">.weave/rbac-directory.toml</code>:
-      </p>
-      <div class="code-block" style="margin-bottom: var(--space-4);">
-        <pre><code class="language-bash"># Launch the loopback-only SCIM 2.0 provisioning daemon (default port 9292)
-weave rbac serve-scim
-
-# The server provides standard SCIM endpoints:
-#   GET  /Users        - Enumerate provisioned users
-#   GET  /Users/{id}   - Fetch user roles and metadata
-#   POST /Users        - Provision new user identity
-#   DELETE /Users/{id} - Deprovision user (revokes query access on next sync)
-#   POST /sync         - Force the directory to refresh from disk</code></pre>
-      </div>
-    </section>
-
-    <!-- SECTION 3: GRAPH HUB & REGISTRY -->
-    <section id="hub" class="glass-card" style="margin-bottom: var(--space-8); padding: var(--space-8);">
-      <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4); margin-bottom: var(--space-4);">
-        <div>
-          <span class="badge badge-cyan" style="margin-bottom: var(--space-2);">Centralized Synchronization</span>
-          <h2 style="font-size: 1.85rem; font-weight: 700; margin: 0;">3. Graph Hub & Standalone Registry</h2>
+# Runtime queries &amp; SCIM 2.0 loopback daemon (Okta / Entra ID / Google Workspace payloads)
+weave serve --mcp --require-as --as contractor_vendor
+weave rbac serve-scim</code></pre>
         </div>
-        <span class="badge badge-purple" style="font-family: var(--font-mono);">feature: hub</span>
-      </div>
+      </section>
 
-      <p style="color: var(--color-text-muted); line-height: 1.6; margin-bottom: var(--space-4);">
-        The <strong>Graph Hub</strong> provides centralized snapshot storage and delta distribution across CI runners and developer pods. Instead of reindexing large multi-million-line monorepos from scratch, developers pull pre-computed graph snapshots in milliseconds.
-      </p>
-
-      <!-- Deployment Manifests Matrix -->
-      <h3 style="font-size: 1.15rem; font-weight: 600; margin-bottom: var(--space-3); color: var(--color-text-main);">1. Production Deployment Manifests</h3>
-      <p style="color: var(--color-text-muted); font-size: 0.95rem; margin-bottom: var(--space-3);">
-        Hardened, production-ready manifests are available in the repository's <a href="https://github.com/ragubaran/weave-graph/tree/main/deploy" target="_blank" rel="noopener noreferrer" style="color: var(--color-primary); text-decoration: underline;"><code>deploy/</code> directory</a>:
-      </p>
-
-      <div style="overflow-x: auto; margin-bottom: var(--space-6);">
-        <table style="width: 100%; border-collapse: collapse; font-size: 0.9rem; text-align: left;">
-          <thead>
-            <tr style="border-bottom: 1px solid var(--color-border); color: var(--color-text-main);">
-              <th style="padding: var(--space-3);">Target</th>
-              <th style="padding: var(--space-3);">Manifests</th>
-              <th style="padding: var(--space-3);">Architecture & Security Properties</th>
-            </tr>
-          </thead>
-          <tbody style="color: var(--color-text-muted);">
-            <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
-              <td style="padding: var(--space-3); font-weight: 600; color: var(--color-primary);">Docker Compose</td>
-              <td style="padding: var(--space-3); font-family: var(--font-mono); font-size: 0.82rem;"><a href="https://github.com/ragubaran/weave-graph/tree/main/deploy/docker" target="_blank" style="color: var(--color-primary);">deploy/docker/</a></td>
-              <td style="padding: var(--space-3);">Distroless non-root (<code>uid 65532</code>) + Nginx TLS 1.3 reverse proxy sidecar.</td>
-            </tr>
-            <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
-              <td style="padding: var(--space-3); font-weight: 600; color: var(--color-cyan);">Kubernetes / EKS / GKE</td>
-              <td style="padding: var(--space-3); font-family: var(--font-mono); font-size: 0.82rem;"><a href="https://github.com/ragubaran/weave-graph/tree/main/deploy/kubernetes" target="_blank" style="color: var(--color-primary);">deploy/kubernetes/</a></td>
-              <td style="padding: var(--space-3);">Single-replica Deployment + ClusterIP Service + TLS Ingress Controller.</td>
-            </tr>
-            <tr>
-              <td style="padding: var(--space-3); font-weight: 600; color: #f59e0b;">Linux Bare-Metal / VM</td>
-              <td style="padding: var(--space-3); font-family: var(--font-mono); font-size: 0.82rem;"><a href="https://github.com/ragubaran/weave-graph/tree/main/deploy/systemd" target="_blank" style="color: var(--color-primary);">deploy/systemd/</a></td>
-              <td style="padding: var(--space-3);">Hardened <code>systemd</code> unit (<code>ProtectSystem=strict</code>, <code>/var/lib/weave-registry</code>).</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <!-- Docker Compose Option -->
-      <h3 style="font-size: 1.15rem; font-weight: 600; margin-bottom: var(--space-3); color: var(--color-text-main);">2. Docker & Docker Compose Deployment</h3>
-      <p style="color: var(--color-text-muted); font-size: 0.95rem; margin-bottom: var(--space-3);">
-        Build the distroless container and launch with an Nginx TLS proxy terminating SSL:
-      </p>
-      <div class="code-block" style="margin-bottom: var(--space-4);">
-        <pre><code class="language-bash"># Build distroless registry container
-docker build -f deploy/docker/Dockerfile -t weave-registry:latest .
-
-# Launch single-node composition with Nginx TLS reverse proxy
-cd deploy/docker
-docker compose up -d</code></pre>
-      </div>
-
-      <!-- AWS Production Guide -->
-      <h3 style="font-size: 1.15rem; font-weight: 600; margin-bottom: var(--space-3); color: var(--color-text-main);">3. AWS Production Deployment Guide</h3>
-      <p style="color: var(--color-text-muted); font-size: 0.95rem; margin-bottom: var(--space-3);">
-        <strong>Option A: AWS ECS (Fargate) + EFS Persistent Volume + Application Load Balancer</strong>
-      </p>
-      <div class="code-block" style="margin-bottom: var(--space-4);">
-        <pre><code class="language-json">{
-  "family": "weave-registry",
-  "networkMode": "awsvpc",
-  "requiresCompatibilities": ["FARGATE"],
-  "cpu": "1024",
-  "memory": "2048",
-  "containerDefinitions": [
-    {
-      "name": "weave-registry",
-      "image": "123456789012.dkr.ecr.us-east-1.amazonaws.com/weave-registry:latest",
-      "essential": true,
-      "portMappings": [{"containerPort": 8080, "protocol": "tcp"}],
-      "command": ["--bind", "0.0.0.0:8080", "--data-dir", "/data", "--max-queue-depth-per-repo", "1000", "--max-pushes-per-minute-per-repo", "600"],
-      "mountPoints": [{"sourceVolume": "registry-efs", "containerPath": "/data", "readOnly": false}]
-    }
-  ],
-  "volumes": [
-    {
-      "name": "registry-efs",
-      "efsVolumeConfiguration": {"fileSystemId": "fs-0123456789abcdef0", "transitEncryption": "ENABLED", "authorizationConfig": {"accessPointId": "fsap-0123456789abcdef0"}}
-    }
-  ]
-}</code></pre>
-      </div>
-
-      <!-- GCP Production Guide -->
-      <h3 style="font-size: 1.15rem; font-weight: 600; margin-bottom: var(--space-3); color: var(--color-text-main);">4. GCP Production Deployment Guide</h3>
-      <p style="color: var(--color-text-muted); font-size: 0.95rem; margin-bottom: var(--space-3);">
-        <strong>Option A: Google Cloud Run + Filestore / Cloud Storage FUSE + Cloud Load Balancing</strong>
-      </p>
-      <div class="code-block" style="margin-bottom: var(--space-4);">
-        <pre><code class="language-bash"># Deploy containerized registry to Cloud Run with attached storage volume
-gcloud run deploy weave-registry \
-  --image gcr.io/my-project/weave-registry:latest \
-  --platform managed \
-  --region us-central1 \
-  --port 8080 \
-  --cpu 2 \
-  --memory 2Gi \
-  --ingress internal-and-cloud-load-balancing \
-  --execution-environment gen2 \
-  --add-volume name=registry-storage,type=cloud-storage,bucket=weave-registry-snapshots \
-  --add-volume-mount volume=registry-storage,mount-path=/data \
-  --args="--bind,0.0.0.0:8080,--data-dir,/data,--max-queue-depth-per-repo,1000,--max-pushes-per-minute-per-repo,600"</code></pre>
-      </div>
-
-      <!-- Client Configuration & CI Automation -->
-      <h3 style="font-size: 1.15rem; font-weight: 600; margin-bottom: var(--space-3); color: var(--color-text-main);">5. Client Configuration & CI Acceleration Workflow</h3>
-      <div class="code-block" style="margin-bottom: var(--space-4);">
-        <pre><code class="language-toml"># .weave/config.toml
-[hub]
-url = "https://weave-registry.internal.corp"
-snapshot_retention = 20</code></pre>
-      </div>
-
-      <div class="code-block" style="margin-bottom: var(--space-4);">
-        <pre><code class="language-bash"># In PR CI runners: instantly hydrate pre-computed graph snapshot for merge-base
-weave sync pull --fallback-latest
-
-# Incrementally parse only files modified in the pull request
-weave index --incremental
-
-# In post-merge trunk pipeline: publish freshly indexed snapshot
-weave sync push</code></pre>
-      </div>
-
-      <div style="background: rgba(168, 85, 247, 0.05); border: 1px solid rgba(168, 85, 247, 0.25); border-radius: var(--radius-md); padding: var(--space-4);">
-        <div style="font-weight: 600; color: var(--color-secondary); margin-bottom: var(--space-1);">Snapshot Provenance & Required Proxy Response Headers</div>
-        <div style="font-size: 0.88rem; color: var(--color-text-muted); line-height: 1.6;">
-          When running behind TLS reverse proxies (Nginx, Envoy, ALB, Cloud Load Balancer), ensure these response headers are forwarded:
-          <br/>• <code style="color: var(--color-primary); font-family: var(--font-mono);">X-Weave-Signature</code>: Carries an HMAC-SHA-256 signature (hex-encoded), checked against the operator-supplied secret set via <code>weave-registry</code>'s <code>--provenance-key</code> flag and matched client-side with <code>weave sync push</code>'s <code>--provenance-key-file</code> flag.
-          <br/>• <code style="color: var(--color-primary); font-family: var(--font-mono);">Upload-Offset</code>: Enables resumable chunked upload recovery on <code>HEAD</code>.
-          <br/>• <code style="color: var(--color-primary); font-family: var(--font-mono);">Retry-After</code>: Delivers adaptive backoff signals when push rate limits are reached.
+      <!-- SECTION 3: GRAPH HUB & REGISTRY -->
+      <section id="hub" class="glass-card" style="margin-bottom: var(--space-8); padding: var(--space-8);">
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4); margin-bottom: var(--space-4);">
+          <div>
+            <span class="badge badge-cyan" style="margin-bottom: var(--space-2);">Centralized Snapshot Registry</span>
+            <h2 id="hub-manifests-title" style="font-size: 1.85rem; font-weight: 700; margin: 0;">3. Graph Hub &amp; Signed Delta Sync</h2>
+          </div>
+          <span class="badge badge-purple" style="font-family: var(--font-mono);">feature: hub, hub-provenance</span>
         </div>
-      </div>
-    </section>
 
-    <!-- SECTION 4: OPENTELEMETRY TRACES -->
-    <section id="otel" class="glass-card" style="margin-bottom: var(--space-8); padding: var(--space-8);">
-      <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4); margin-bottom: var(--space-4);">
-        <div>
-          <span class="badge badge-purple" style="margin-bottom: var(--space-2);">Production Telemetry</span>
-          <h2 style="font-size: 1.85rem; font-weight: 700; margin: 0;">4. OpenTelemetry Traces & Latency Profiling</h2>
+        <p style="color: var(--color-text-muted); line-height: 1.65; margin-bottom: var(--space-4);">
+          Publish commit-indexed graph snapshots once in CI with <code style="color: var(--color-primary);">weave sync push</code> (bearer token auth + optional HMAC-SHA-256 <code style="color: var(--color-primary);">X-Weave-Signature</code> via <code style="color: var(--color-primary);">--provenance-key-file</code>) so developers hydrate snapshots instantly with <code style="color: var(--color-primary);">weave sync pull --fallback-latest</code>.
+        </p>
+
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="hub-manifests-title" style="margin-bottom: var(--space-4);">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Deployment Target</th>
+                <th>Repository Manifests</th>
+                <th>Hardening Highlights</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Docker Compose</strong></td>
+                <td><a href="https://github.com/ragubaran/weave-graph/tree/main/deploy/docker" target="_blank" rel="noopener noreferrer" style="color: var(--color-primary);">deploy/docker/</a></td>
+                <td>Distroless non-root container (<code style="font-size: 0.85rem;">uid 65532</code>) + Nginx TLS 1.3 proxy sidecar.</td>
+              </tr>
+              <tr>
+                <td><strong>Kubernetes / EKS / GKE</strong></td>
+                <td><a href="https://github.com/ragubaran/weave-graph/tree/main/deploy/kubernetes" target="_blank" rel="noopener noreferrer" style="color: var(--color-primary);">deploy/kubernetes/</a></td>
+                <td>Deployment + ClusterIP Service + TLS Ingress Controller.</td>
+              </tr>
+              <tr>
+                <td><strong>Linux Bare-Metal / VM</strong></td>
+                <td><a href="https://github.com/ragubaran/weave-graph/tree/main/deploy/systemd" target="_blank" rel="noopener noreferrer" style="color: var(--color-primary);">deploy/systemd/</a></td>
+                <td>Hardened systemd unit (<code style="font-size: 0.85rem;">ProtectSystem=strict</code>, <code style="font-size: 0.85rem;">/var/lib/weave-registry</code>).</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
-        <span class="badge badge-cyan" style="font-family: var(--font-mono);">feature: otel</span>
-      </div>
+      </section>
 
-      <p style="color: var(--color-text-muted); line-height: 1.6; margin-bottom: var(--space-4);">
-        Bridge runtime observability with static code intelligence. The <code style="font-family: var(--font-mono); color: var(--color-primary);">otel</code> feature imports OpenTelemetry (OTLP JSON) spans directly into the graph database, matching live execution timings with AST function symbols.
-      </p>
-
-      <h3 style="font-size: 1.15rem; font-weight: 600; margin-bottom: var(--space-3); color: var(--color-text-main);">1. Ingesting OTLP JSON Traces</h3>
-      <div class="code-block" style="margin-bottom: var(--space-4);">
-        <pre><code class="language-bash"># Ingest exported OpenTelemetry traces from your APM or Jaeger/Tempo collector
-weave traces import telemetry-export.json --path .</code></pre>
-      </div>
-
-      <h3 style="font-size: 1.15rem; font-weight: 600; margin-bottom: var(--space-3); color: var(--color-text-main);">2. Querying Live Percentile Latencies</h3>
-      <p style="color: var(--color-text-muted); font-size: 0.95rem; margin-bottom: var(--space-3);">
-        Query nearest-rank p50, p95, p99 latencies, call counts, and error rates directly through the graph query engine:
-      </p>
-      <div class="code-block" style="margin-bottom: var(--space-4);">
-        <pre><code class="language-bash"># Query live latency statistics for a critical function
-weave query "latency(PaymentService.executeCharge)"
-
-# Output:
-# Symbol: PaymentService.executeCharge
-# Spans: 14,280 | Errors: 12 (0.08%)
-# Latency: p50=12.4ms | p95=48.1ms | p99=114.6ms | Max=340.2ms</code></pre>
-      </div>
-
-      <div style="background: rgba(0, 240, 255, 0.04); border-left: 3px solid var(--color-primary); padding: var(--space-3) var(--space-4); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; font-size: 0.9rem; color: var(--color-text-muted);">
-        <strong>RBAC Guard Integration:</strong> Trace queries resolve symbols against the caller's RBAC guard first. If a developer lacks permission to inspect a sensitive payment microservice, the query fails symbol resolution, preventing unauthorized telemetry probing.
-      </div>
-    </section>
-
-    <!-- SECTION 5: ARCHITECTURAL POLICY LINTER -->
-    <section id="policy-lint" class="glass-card" style="margin-bottom: var(--space-8); padding: var(--space-8);">
-      <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4); margin-bottom: var(--space-4);">
-        <div>
-          <span class="badge badge-cyan" style="margin-bottom: var(--space-2);">Governance & CI Gate</span>
-          <h2 style="font-size: 1.85rem; font-weight: 700; margin: 0;">5. Architectural Policy Linter & Drift Detection</h2>
+      <!-- SECTION 4: OPENTELEMETRY TRACES -->
+      <section id="otel" class="glass-card" style="margin-bottom: var(--space-8); padding: var(--space-8);">
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4); margin-bottom: var(--space-4);">
+          <div>
+            <span class="badge badge-purple" style="margin-bottom: var(--space-2);">Runtime Telemetry Overlay</span>
+            <h2 style="font-size: 1.85rem; font-weight: 700; margin: 0;">4. OpenTelemetry Traces &amp; Latency Profiling</h2>
+          </div>
+          <span class="badge badge-cyan" style="font-family: var(--font-mono);">feature: otel</span>
         </div>
-        <span class="badge badge-purple" style="font-family: var(--font-mono);">feature: policy-lint</span>
-      </div>
 
-      <p style="color: var(--color-text-muted); line-height: 1.6; margin-bottom: var(--space-4);">
-        Prevent architectural erosion and enforce layered boundaries in CI. Declare allowed and prohibited cross-module call patterns in <code style="font-family: var(--font-mono); color: var(--color-primary);">.weave/policy.yaml</code> and block violating pull requests automatically.
-      </p>
+        <p style="color: var(--color-text-muted); line-height: 1.65; margin-bottom: var(--space-4);">
+          Ingest exported OTLP JSON spans from Jaeger/Tempo or production collectors directly into SQLite so agents can query p50/p95/p99 latencies alongside call paths (always subject to the caller's RBAC guard).
+        </p>
 
-      <h3 style="font-size: 1.15rem; font-weight: 600; margin-bottom: var(--space-3); color: var(--color-text-main);">1. Defining Boundary Policies (<code style="font-family: var(--font-mono); font-size: 1rem;">.weave/policy.yaml</code>)</h3>
-      <div class="code-block" style="margin-bottom: var(--space-4);">
-        <pre><code class="language-yaml"># Architectural layer boundaries
-rules:
-  # Presentation tier must never bypass domain layer to call database directly
-  - disallow:
-      from: "crates/frontend/**"
-      to: "crates/database/**"
-
-  # Core models must never depend on external network adapters
-  - disallow:
-      from: "crates/core/**"
-      to: "crates/network/**"
-
-  # Payment modules must explicitly route through encryption vault
-  - require:
-      from: "crates/payment/**"
-      to: "crates/crypto/vault/**"</code></pre>
-      </div>
-
-      <h3 style="font-size: 1.15rem; font-weight: 600; margin-bottom: var(--space-3); color: var(--color-text-main);">2. Executing Policy Checks in CI</h3>
-      <div class="code-block" style="margin-bottom: var(--space-4);">
-        <pre><code class="language-bash"># Evaluate boundary rules: exits 0 on pass, non-zero with violation diff on failure
-weave policy lint
-
-# Detect architectural drift: circular dependencies (Tarjan SCC) and orphaned files
-weave policy drift</code></pre>
-      </div>
-    </section>
-
-    <!-- SECTION 6: LOCAL SLM ENGINE -->
-    <section id="slm" class="glass-card" style="margin-bottom: var(--space-8); padding: var(--space-8);">
-      <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4); margin-bottom: var(--space-4);">
-        <div>
-          <span class="badge badge-purple" style="margin-bottom: var(--space-2);">Offline AI Intelligence</span>
-          <h2 style="font-size: 1.85rem; font-weight: 700; margin: 0;">6. Local SLM Intent Routing & Document Mining</h2>
+        <div class="code-block">
+          <pre><code>weave traces import telemetry-export.json --path .
+weave query "latency(PaymentService.executeCharge)"</code></pre>
         </div>
-        <span class="badge badge-cyan" style="font-family: var(--font-mono);">feature: slm</span>
-      </div>
+      </section>
 
-      <p style="color: var(--color-text-muted); line-height: 1.6; margin-bottom: var(--space-4);">
-        The <code style="font-family: var(--font-mono); color: var(--color-primary);">slm</code> feature provides an on-premises natural language terminal interface for developers (<code style="font-family: var(--font-mono); color: var(--color-primary);">weave ask</code>), converting conversational questions into exact graph traversals with zero cloud exposure.
-      </p>
-
-      <h3 style="font-size: 1.15rem; font-weight: 600; margin-bottom: var(--space-3); color: var(--color-text-main);">1. Managing Quantized On-Device GGUF Models</h3>
-      <div class="code-block" style="margin-bottom: var(--space-4);">
-        <pre><code class="language-bash"># Download and verify checksum of compact on-device models
-weave slm pull qwen2.5-coder-0.5b --sha256 &lt;digest&gt;
-
-# Inspect local model cache and quantization formats
-weave slm list
-
-# Run diagnostic verification suite for tool-selection and grounding accuracy
-weave slm doctor</code></pre>
-      </div>
-
-      <h3 style="font-size: 1.15rem; font-weight: 600; margin-bottom: var(--space-3); color: var(--color-text-main);">2. Natural Language Queries & Rule Mining</h3>
-      <div class="code-block" style="margin-bottom: var(--space-4);">
-        <pre><code class="language-bash"># Terminal question -> automatically grounded against AST symbol table -> runs callers()
-weave ask "Which services depend on the authentication token validation?"
-
-# Scan ADRs and markdown documentation for candidate rules ("must", "should never")
-weave slm review-rules --confirm 1,3
-
-# Synthesize commit changelog correlated with graph blast radius
-weave journal --since main</code></pre>
-      </div>
-    </section>
-
-    <!-- SECTION 7: SCHEMA FEDERATION & CONTRACTS -->
-    <section id="federation" class="glass-card" style="margin-bottom: var(--space-8); padding: var(--space-8);">
-      <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4); margin-bottom: var(--space-4);">
-        <div>
-          <span class="badge badge-cyan" style="margin-bottom: var(--space-2);">Multi-Repo Topology</span>
-          <h2 style="font-size: 1.85rem; font-weight: 700; margin: 0;">7. Schema Registry & Virtual Federation</h2>
+      <!-- SECTION 5: ARCHITECTURAL POLICY LINTER -->
+      <section id="policy-lint" class="glass-card" style="margin-bottom: var(--space-8); padding: var(--space-8);">
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4); margin-bottom: var(--space-4);">
+          <div>
+            <span class="badge badge-cyan" style="margin-bottom: var(--space-2);">Governance &amp; CI Gate</span>
+            <h2 style="font-size: 1.85rem; font-weight: 700; margin: 0;">5. Architectural Policy Linter &amp; AI Invariants</h2>
+          </div>
+          <span class="badge badge-purple" style="font-family: var(--font-mono);">feature: policy-lint</span>
         </div>
-        <span class="badge badge-purple" style="font-family: var(--font-mono);">feature: federation</span>
-      </div>
 
-      <p style="color: var(--color-text-muted); line-height: 1.6; margin-bottom: var(--space-4);">
-        For teams organized into microservices or distributed multi-repo workspaces, Weave Graph links repositories into a composite graph without requiring a centralized monolithic database. <code style="color: var(--color-primary);">weave link</code> takes exactly two repository paths at a time:
-      </p>
+        <p style="color: var(--color-text-muted); line-height: 1.65; margin-bottom: var(--space-4);">
+          Enforce layer isolation in <code style="color: var(--color-primary);">.weave/policy.yaml</code> (<code style="color: var(--color-primary);">disallow</code> / <code style="color: var(--color-primary);">require</code> rules) plus AI-generated code invariants (<code style="color: var(--color-primary);">ai.invariants</code> in <code style="color: var(--color-primary);">.weave/contracts.yml</code> for secret patterns, unsafe surfaces, and suppression citations).
+        </p>
 
-      <div class="code-block" style="margin-bottom: var(--space-4);">
-        <pre><code class="language-bash"># Link a pair of sibling repositories
-weave link ../auth-service ../payment-gateway
+        <div class="code-block">
+          <pre><code>weave policy lint      # Fails CI on prohibited cross-layer calls
+weave policy drift     # Reports Tarjan SCC cycles &amp; orphaned files
+weave verify           # Checks phantom symbols, secrets, unsafe &amp; submodule boundaries</code></pre>
+        </div>
+      </section>
 
-# Verify public API contract signatures across repository boundaries in CI
-weave check-contracts
+      <!-- SECTION 6: PR REVIEW RISK SCORING & HOOKS -->
+      <section id="pr-review" class="glass-card" style="margin-bottom: var(--space-8); padding: var(--space-8);">
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4); margin-bottom: var(--space-4);">
+          <div>
+            <span class="badge badge-cyan" style="margin-bottom: var(--space-2);">CI Merge Gate &amp; Audit Trail</span>
+            <h2 style="font-size: 1.85rem; font-weight: 700; margin: 0;">6. Deterministic PR Review Risk Scoring &amp; Pre-Push Hooks</h2>
+          </div>
+          <span class="badge badge-purple" style="font-family: var(--font-mono);">feature: pr-review</span>
+        </div>
 
-# Generate a visual architecture report across the same two repos
+        <p style="color: var(--color-text-muted); line-height: 1.65; margin-bottom: var(--space-4);">
+          <code style="color: var(--color-primary);">weave pr-review</code> combines blast radius, boundary contract drift, policy lint, <code style="color: var(--color-primary);">weave verify</code> invariants, and optional <code style="color: var(--color-primary);">--hygiene</code> into one deterministic Low/Medium/High/Critical report (<code style="color: var(--color-primary);">md</code>, <code style="color: var(--color-primary);">json</code>, or <code style="color: var(--color-primary);">html</code>) with stacked-branch scoring, parallel lanes, audited <code style="color: var(--color-primary);">--waive</code> reasons, and persisted <code style="color: var(--color-primary);">--history</code>.
+        </p>
+
+        <div class="code-block">
+          <pre><code>weave pr-review --base origin/main --format md --fail-on blocker
+weave pr-review --base origin/main --stack-base auto --format html --out pr-report.html
+weave pr-review --base origin/main --lane feature/payments --hygiene
+weave hooks install --base origin/main</code></pre>
+        </div>
+      </section>
+
+      <!-- SECTION 7: LOCAL SLM & FEDERATION -->
+      <section id="slm" class="glass-card" style="margin-bottom: var(--space-8); padding: var(--space-8);">
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4); margin-bottom: var(--space-4);">
+          <div>
+            <span class="badge badge-purple" style="margin-bottom: var(--space-2);">Optional Modules</span>
+            <h2 style="font-size: 1.85rem; font-weight: 700; margin: 0;">7. Cross-Repo Federation &amp; Experimental Local SLM</h2>
+          </div>
+          <span class="badge badge-cyan" style="font-family: var(--font-mono);">federation / slm</span>
+        </div>
+
+        <p style="color: var(--color-text-muted); line-height: 1.65; margin-bottom: var(--space-4);">
+          Link pairs of microservice repositories with <code style="color: var(--color-primary);">weave link ../repo-a ../repo-b</code> and enforce API signatures across boundaries with <code style="color: var(--color-primary);">weave check-contracts --scoped</code>. For experimental on-device natural-language routing without passing code to external APIs, opt in explicitly at build time with <code style="color: var(--color-primary);">--features slm</code>.
+        </p>
+
+        <div class="code-block">
+          <pre><code>weave link ../auth-service ../payment-gateway
+weave check-contracts --scoped --diff
 weave report-federated ../auth-service ../payment-gateway</code></pre>
-      </div>
-    </section>
-
-    <!-- SECTION 8: STORAGE TOPOLOGY -->
-    <section id="storage" class="glass-card" style="margin-bottom: var(--space-8); padding: var(--space-8);">
-      <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4); margin-bottom: var(--space-4);">
-        <div>
-          <span class="badge badge-purple" style="margin-bottom: var(--space-2);">Infrastructure</span>
-          <h2 style="font-size: 1.85rem; font-weight: 700; margin: 0;">8. Storage Vaults & Shared Read-Only Network Mounts</h2>
         </div>
-        <span class="badge badge-cyan" style="font-family: var(--font-mono);">storage topology</span>
-      </div>
+      </section>
 
-      <p style="color: var(--color-text-muted); line-height: 1.6; margin-bottom: var(--space-4);">
-        In self-hosted clusters with ephemeral containers or network filesystems (NFS, SMB, EFS), SQLite WAL mode can fail due to lack of shared memory (<code style="font-family: var(--font-mono);">/dev/shm</code>). Weave Graph detects this and refuses to run rather than risk corruption &mdash; the only way past the refusal is relocating the database off the network mount:
-      </p>
-
-      <h3 style="font-size: 1.15rem; font-weight: 600; margin-bottom: var(--space-3); color: var(--color-text-main);">1. Central Storage Vault Configuration</h3>
-      <div class="code-block" style="margin-bottom: var(--space-4);">
-        <pre><code class="language-bash"># Option A: Central storage directory for a specific repository
-weave config set storage.home /var/weave-vault/repo-payments
-
-# Option B: Global environment variable for developer workstations and CI agents
-export WEAVE_HOME=/var/weave-vault</code></pre>
-      </div>
-
-      <h3 style="font-size: 1.15rem; font-weight: 600; margin-bottom: var(--space-3); color: var(--color-text-main);">2. Sharing a Point-in-Time Snapshot</h3>
-      <p style="color: var(--color-text-muted); font-size: 0.95rem; margin-bottom: var(--space-3);">
-        There's no shared read-only SQLite mount feature. To hand a subgraph to another worker or paste it into an agent's context, export a static JSON snapshot instead &mdash; no shared memory or WAL semantics involved:
-      </p>
-      <div class="code-block" style="margin-bottom: var(--space-4);">
-        <pre><code class="language-bash"># Export a symbol's N-hop neighborhood as JSON (prints to stdout; redirect to save)
-weave export --symbol OrderProcessor --depth 3
-
-# Query the locally indexed graph directly
-weave query "impact(OrderProcessor)"</code></pre>
-      </div>
-    </section>
-
-    <!-- SECTION 9: PR REVIEW RISK SCORING & PRE-PUSH PIPELINE GATE -->
-    <section id="pr-review" class="glass-card" style="margin-bottom: var(--space-8); padding: var(--space-8);">
-      <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4); margin-bottom: var(--space-4);">
-        <div>
-          <span class="badge badge-cyan" style="margin-bottom: var(--space-2);">Governance & CI Gate</span>
-          <h2 style="font-size: 1.85rem; font-weight: 700; margin: 0;">9. PR Review Risk Scoring &amp; Pre-Push Pipeline Gate</h2>
+      <!-- SECTION 8: STORAGE VAULTS -->
+      <section id="storage" class="glass-card" style="margin-bottom: var(--space-10); padding: var(--space-8);">
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4); margin-bottom: var(--space-4);">
+          <div>
+            <span class="badge badge-purple" style="margin-bottom: var(--space-2);">Infrastructure Safety</span>
+            <h2 style="font-size: 1.85rem; font-weight: 700; margin: 0;">8. Storage Vaults &amp; Ephemeral Runners</h2>
+          </div>
+          <span class="badge badge-cyan" style="font-family: var(--font-mono);">storage.home / WEAVE_HOME</span>
         </div>
-        <span class="badge badge-purple" style="font-family: var(--font-mono);">feature: pr-review</span>
-      </div>
 
-      <p style="color: var(--color-text-muted); line-height: 1.6; margin-bottom: var(--space-4);">
-        <code style="font-family: var(--font-mono); color: var(--color-primary);">weave pr-review</code> reuses <code style="font-family: var(--font-mono); color: var(--color-primary);">weave blast</code>'s own diff/traversal for a deterministic, fixed-threshold <code style="font-family: var(--font-mono); color: var(--color-primary);">Low</code>/<code style="font-family: var(--font-mono); color: var(--color-primary);">Medium</code>/<code style="font-family: var(--font-mono); color: var(--color-primary);">High</code>/<code style="font-family: var(--font-mono); color: var(--color-primary);">Critical</code> risk header &mdash; no model involved &mdash; then aggregates <code style="font-family: var(--font-mono); color: var(--color-primary);">check-contracts</code>-style contract drift, <code style="font-family: var(--font-mono); color: var(--color-primary);">policy lint</code> violations, and <code style="font-family: var(--font-mono); color: var(--color-primary);">weave verify</code>'s phantom-symbol check into one severity-ranked findings list (<code style="font-family: var(--font-mono); color: var(--color-primary);">blocker</code>/<code style="font-family: var(--font-mono); color: var(--color-primary);">warning</code>/<code style="font-family: var(--font-mono); color: var(--color-primary);">info</code>, mapped to GitHub's own Checks API annotation levels). A local, offline <code style="font-family: var(--font-mono); color: var(--color-primary);">pre-push</code> git hook runs the same deterministic checks before a push ever reaches CI.
-      </p>
+        <p style="color: var(--color-text-muted); line-height: 1.65; margin-bottom: var(--space-4);">
+          Weave automatically detects network filesystems (NFS, SMB, EFS) lacking <code style="color: var(--color-primary);">/dev/shm</code> shared memory and refuses to corrupt SQLite WAL files. Point <code style="color: var(--color-primary);">storage.home</code> or <code style="color: var(--color-primary);">WEAVE_HOME</code> at local NVMe disk to keep repositories clean and ephemeral pods safe.
+        </p>
 
-      <h3 style="font-size: 1.15rem; font-weight: 600; margin-bottom: var(--space-3); color: var(--color-text-main);">1. One Consolidated Risk-Scored Artifact</h3>
-      <div class="code-block" style="margin-bottom: var(--space-4);">
-        <pre><code class="language-bash"># Risk header + findings, markdown or JSON, wired into a gh pr comment / Checks annotation step
-weave pr-review --base origin/main --format md --fail-on blocker
+        <div class="code-block">
+          <pre><code>weave config set storage.home /var/weave-vault/payments
+export WEAVE_HOME=/var/weave-vault
+weave export --symbol OrderProcessor --depth 3</code></pre>
+        </div>
+      </section>
 
-# Waive one finding by its exact printed id, with an audit reason (RBAC-gated for blocker findings)
-weave pr-review --base origin/main --waive oversized-blast-radius --reason "split into follow-up PR"</code></pre>
-      </div>
+      <!-- ENTERPRISE CONSULTING OFFER CTA -->
+      <section id="enterprise-contact" class="enterprise-cta">
+        <div style="flex: 1; min-width: 260px;">
+          <span class="badge badge-cyan" style="margin-bottom: var(--space-2);">Direct Engineering Consulting &amp; Pilot Setup</span>
+          <h2 style="font-size: 1.6rem; font-weight: 800;">Deploying <code style="color: var(--color-primary);">weave-custom</code> in an Enterprise or Polyglot Monorepo?</h2>
+          <p style="color: var(--color-text-muted); margin: 0; line-height: 1.6;">
+            Built for teams running Rust, Go, Java, Kotlin, Scala, TypeScript, Python, and C/C++ at scale. Get hands-on help with air-gapped rollouts, SCIM/RBAC directory integration, custom Tree-sitter/SCIP pipelines, or deterministic PR blast-radius gates in CI.
+          </p>
+        </div>
+        <div class="enterprise-cta-actions">
+          <a href="mailto:ragubaran@forknfind.com?subject=weave-custom%20Enterprise%20Rollout" class="btn btn-primary">Email ragubaran@forknfind.com</a>
+          <a href="performance.html" class="btn btn-secondary">View Scale Benchmarks</a>
+        </div>
+      </section>
 
-      <h3 style="font-size: 1.15rem; font-weight: 600; margin-bottom: var(--space-3); color: var(--color-text-main);">2. Stacked Branches &amp; Parallel Lanes</h3>
-      <p style="color: var(--color-text-muted); font-size: 0.95rem; margin-bottom: var(--space-3);">
-        <code style="font-family: var(--font-mono); color: var(--color-primary);">--stack-base</code> scores a branch's own diff apart from the cumulative diff to its merge target; <code style="font-family: var(--font-mono); color: var(--color-primary);">--lane</code> scores additional refs independently alongside the main report. Both are plain git refs &mdash; no reliance on any particular git client's internal branch representation.
-      </p>
-      <div class="code-block" style="margin-bottom: var(--space-4);">
-        <pre><code class="language-bash"># Score only this branch's own diff against its stacked-branch parent, auto-detected
-weave pr-review --base origin/main --stack-base auto
-
-# Score one or more parallel lanes against the same base, independently of the main report
-weave pr-review --base origin/main --lane feature/lane-a --lane feature/lane-b</code></pre>
-      </div>
-
-      <h3 style="font-size: 1.15rem; font-weight: 600; margin-bottom: var(--space-3); color: var(--color-text-main);">3. Local Pre-Push Pipeline Gate</h3>
-      <p style="color: var(--color-text-muted); font-size: 0.95rem; margin-bottom: var(--space-3);">
-        <code style="font-family: var(--font-mono); color: var(--color-primary);">weave hooks install</code> writes a local, offline <code style="font-family: var(--font-mono); color: var(--color-primary);">pre-push</code> hook &mdash; no Cargo feature, no network wait &mdash; that runs <code style="font-family: var(--font-mono); color: var(--color-primary);">weave blast</code> (advisory) and <code style="font-family: var(--font-mono); color: var(--color-primary);">weave check-contracts --submodules</code> (gating) before a push leaves the machine, catching the same drift CI would, just earlier:
-      </p>
-      <div class="code-block" style="margin-bottom: var(--space-4);">
-        <pre><code class="language-bash"># Install the pre-push hook (refuses to overwrite a hook it didn't write unless --force)
-weave hooks install --base main
-
-# Remove it again (only removes a hook this command installed)
-weave hooks uninstall</code></pre>
-      </div>
-    </section>
-
+    </div>
   </main>
 
   <!-- Footer -->
@@ -593,23 +356,26 @@ weave hooks uninstall</code></pre>
     <div class="container footer-inner">
       <div class="footer-brand">
         <a href="index.html" class="brand">
-          <svg class="brand-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="16" cy="16" r="14" stroke="url(#logo-grad-footer)" stroke-width="2.5" />
-            <circle cx="9" cy="16" r="3" fill="#00f0ff" />
-            <circle cx="23" cy="10" r="3" fill="#a855f7" />
-            <circle cx="21" cy="22" r="3" fill="#00f0ff" />
-            <path d="M9 16L23 10M9 16L21 22M23 10L21 22" stroke="rgba(255,255,255,0.7)" stroke-width="1.5" />
+          <svg class="brand-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="16" cy="16" r="14" stroke="url(#footer-grad)" stroke-width="2.5" />
+            <circle cx="9" cy="16" r="3" fill="#e86f3a" />
+            <circle cx="23" cy="10" r="3" fill="#2dd4bf" />
+            <circle cx="21" cy="22" r="3" fill="#e86f3a" />
+            <path d="M9 16L23 10M9 16L21 22M23 10L21 22" stroke="rgba(255,255,255,0.72)" stroke-width="1.5" />
             <defs>
-              <linearGradient id="logo-grad-footer" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#00f0ff" />
-                <stop offset="1" stop-color="#a855f7" />
+              <linearGradient id="footer-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#e86f3a" />
+                <stop offset="1" stop-color="#2dd4bf" />
               </linearGradient>
             </defs>
           </svg>
           <span>weave-graph</span>
         </a>
         <p class="footer-tagline">
-          The memory-safe, ultra-lightweight code intelligence engine for AI agents. Built with pure Rust 2024 and deterministic AST graphs.
+          Deterministic, single-binary Rust code intelligence for Claude Code, Cursor, and Codex. Zero cloud uploads, &lt;15 MiB core binary, 100% offline.
+        </p>
+        <p style="margin-top: var(--space-3); font-size: 0.875rem; color: var(--color-text-muted);">
+          Enterprise &amp; Inquiries: <a href="mailto:ragubaran@forknfind.com" style="color: var(--accent-teal); font-weight: 600;">ragubaran@forknfind.com</a>
         </p>
       </div>
 
@@ -620,24 +386,26 @@ weave hooks uninstall</code></pre>
             <li><a href="getting-started.html">Getting Started</a></li>
             <li><a href="self-hosted.html">Self-Hosted Guide</a></li>
             <li><a href="visualisation.html">Visualisation</a></li>
-            <li><a href="comparison.html">Market Comparison</a></li>
+            <li><a href="comparison.html">Comparison</a></li>
             <li><a href="performance.html">Performance</a></li>
-            <li><a href="roadmap.html">Interactive Roadmap</a></li>
+            <li><a href="roadmap.html">Roadmap</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
           <div class="footer-col-title">Releases</div>
           <ul class="footer-links">
-            <li><a href="release-notes.html#v1.0.1">v1.0.1 Release Target (10 Oct)</a></li>
-            <li><a href="release-notes.html">Deliverable Matrix</a></li>
-            <li><a href="https://github.com/ragubaran/weave-graph/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a></li>
+            <li><a href="release-notes.html">Release Notes</a></li>
+            <li><a href="release-notes.html#v1.0.1">v1.0.1 (Published)</a></li>
+            <li><a href="release-notes.html#v1.0.0">v1.0.0 Archive</a></li>
+            <li><a href="https://github.com/ragubaran/weave-graph/releases/tag/v1.0.1" target="_blank" rel="noopener noreferrer">GitHub Release v1.0.1</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <div class="footer-col-title">Community</div>
+          <div class="footer-col-title">Contact &amp; Code</div>
           <ul class="footer-links">
+            <li><a href="mailto:ragubaran@forknfind.com">ragubaran@forknfind.com</a></li>
             <li><a href="https://github.com/ragubaran/weave-graph" target="_blank" rel="noopener noreferrer">GitHub Repository</a></li>
             <li><a href="https://github.com/ragubaran/weave-graph/issues" target="_blank" rel="noopener noreferrer">Issue Tracker</a></li>
             <li><a href="https://github.com/ragubaran/weave-graph/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a></li>
@@ -646,12 +414,12 @@ weave hooks uninstall</code></pre>
       </div>
     </div>
     <div class="container footer-bottom">
-      <div>© 2026 Weave Graph Contributors. Pure Rust Deterministic Engine.</div>
-      <div>Zero Telemetry • Zero Network Calls</div>
+      <div>&copy; 2026 Weave Graph Contributors. Pure Rust Deterministic Engine.</div>
+      <div>Zero Telemetry &bull; Offline by Default &bull; <a href="mailto:ragubaran@forknfind.com" style="color: var(--color-text-muted);">ragubaran@forknfind.com</a></div>
     </div>
   </footer>
 
-  <script src="/assets/js/main.js?v=1.0.7"></script>
-  <script src="/assets/js/copy.js?v=1.0.7"></script>
+  <script src="/assets/js/main.js?v=1.1.0" defer></script>
+  <script src="/assets/js/copy.js?v=1.1.0" defer></script>
 </body>
 </html>
